@@ -324,3 +324,44 @@
   document.addEventListener('mouseup',function(){cur.classList.remove('down');});
   document.addEventListener('mouseleave',function(){cur.style.opacity='0';shown=false;});
 })();
+
+/* ---------- sliding selection pill (OPPEIN calculator style) ----------
+   Header nav + project filters + estimator segments, site-wide.
+   Pill slides to hovered/focused item, rests on the active one. */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.nav-links,.filters,.seg').forEach(function(group){
+    var items = Array.prototype.slice.call(
+      group.querySelectorAll(':scope > li > a, :scope > button'));
+    if(!items.length) return;
+    var pill = document.createElement('span');
+    pill.className = 'slide-pill'; pill.setAttribute('aria-hidden','true');
+    group.insertBefore(pill, group.firstChild);
+
+    function active(){
+      return group.querySelector('a.active,button.on') || items[0];
+    }
+    function move(el, instant){
+      if(!el) return;
+      if(instant || reduced) pill.classList.add('no-anim');
+      pill.style.width = el.offsetWidth + 'px';
+      pill.style.height = el.offsetHeight + 'px';
+      pill.style.transform = 'translate(' + el.offsetLeft + 'px,' + el.offsetTop + 'px)';
+      pill.classList.add('ready');
+      items.forEach(function(it){ it.classList.toggle('pill-on', it === el); });
+      if(instant || reduced) requestAnimationFrame(function(){ pill.classList.remove('no-anim'); });
+    }
+    items.forEach(function(it){
+      it.addEventListener('mouseenter', function(){ move(it); });
+      it.addEventListener('focus', function(){ move(it); });
+      it.addEventListener('click', function(){ setTimeout(function(){ move(active()); }, 0); });
+    });
+    group.addEventListener('mouseleave', function(){ move(active()); });
+    group.addEventListener('focusout', function(e){
+      if(!group.contains(e.relatedTarget)) move(active());
+    });
+    window.addEventListener('resize', function(){ move(active(), true); });
+    requestAnimationFrame(function(){ move(active(), true); });
+    window.addEventListener('load', function(){ move(active(), true); });
+  });
+})();
