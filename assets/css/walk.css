@@ -1,6 +1,6 @@
 /* ============================================================
    RENOFY — scroll walkthrough (replaces the old Step Inside tour)
-   Liquid-crystal glass over the scroll-driven film, built on the
+   Liquid glass (iOS 26 material) over the scroll-driven film, built on the
    site's existing glass tokens so it sits inside the homepage
    design system. Loaded only by index.html.
    ============================================================ */
@@ -16,25 +16,21 @@
 .walk-head .kicker::before{display:none}
 .walk-head h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:600;letter-spacing:0;margin-top:.5rem;text-shadow:0 4px 30px rgba(0,0,0,.8)}
 
-/* liquid-crystal step card */
+/* liquid glass step card (iOS 26 material: flat translucent tint,
+   bright top rim, dark bottom edge — no shine sweep) */
 .walk-card{
   position:absolute;left:4%;bottom:11%;width:min(430px,88vw);pointer-events:auto;
-  border-radius:26px;padding:1.7rem 1.8rem 1.5rem;
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 42%,rgba(255,255,255,.09) 70%,rgba(255,255,255,.02)),
-    var(--glass-bg-strong);
-  border:1px solid rgba(255,255,255,.22);
-  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  border-radius:28px;padding:1.7rem 1.8rem 1.5rem;
+  background:rgba(16,16,22,.5);
+  border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(20px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(1.06);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.45),
-    inset 0 -1px 0 rgba(255,255,255,.08),
-    inset 1px 0 0 rgba(255,255,255,.14),
-    0 30px 70px rgba(0,0,0,.5);
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 1px 0 0 rgba(255,255,255,.13),
+    inset -1px 0 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.38),
+    0 24px 60px rgba(0,0,0,.46),0 2px 10px rgba(0,0,0,.28);
   overflow:hidden;
-}
-.walk-card::before{ /* crystal specular sweep */
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);
 }
 .walk-steps{position:relative}
 .walk-step{position:absolute;left:0;bottom:0;width:100%;opacity:0;visibility:hidden;pointer-events:none}
@@ -50,10 +46,10 @@
   display:inline-flex;align-items:center;gap:.55rem;
   padding:.95rem 1.6rem;border-radius:999px;
   font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text);
-  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05)),rgba(15,15,21,.45);
-  border:1px solid rgba(255,255,255,.24);
-  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 45px rgba(0,0,0,.45);
+  background:rgba(16,16,22,.4);
+  border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(18px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.38),0 14px 36px rgba(0,0,0,.42);
   transition:transform .3s var(--ease),border-color .3s;
 }
 .walk-cta:hover{transform:translateY(-3px);border-color:rgba(0,229,204,.5)}
@@ -87,4 +83,12 @@
   .walk-wrap{height:auto}
   .walk-stage{position:static;height:92svh}
   .walk-loading{display:none}
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .walk-card{background:rgba(16,16,22,.88)}
+  .walk-cta{background:rgba(16,16,22,.85)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .walk-card,.walk-cta{background:rgba(16,16,22,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
