@@ -251,3 +251,66 @@
     }, {passive:true});
   }
 })();
+
+/* ---------- construction cursor: blueprint crosshair ----------
+   Desktop fine-pointer only; disabled for touch + reduced motion.
+   Native cursor is never hidden. To turn it off permanently:
+   localStorage.setItem('renofy-cursor','off') — or just ask Muse. */
+(function(){
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try{ if(localStorage.getItem('renofy-cursor')==='off') return; }catch(e){}
+
+  var cur=document.createElement('div');
+  cur.id='reno-cursor'; cur.setAttribute('aria-hidden','true');
+  cur.innerHTML='<span class="rc-ring"></span><span class="rc-dot"></span><span class="rc-label"></span>';
+  document.body.appendChild(cur);
+  var label=cur.querySelector('.rc-label');
+
+  var tx=-100,ty=-100,x=-100,y=-100,shown=false,raf=null;
+  var lastTickX=0,lastTickY=0,lastTickT=0,ticks=[];
+
+  function spawnTick(px,py,angle){
+    var t=document.createElement('div'); t.className='rc-tick';
+    t.style.transform='translate('+(px-7)+'px,'+py+'px) rotate('+angle+'deg)';
+    document.body.appendChild(t); ticks.push(t);
+    if(ticks.length>14){ var old=ticks.shift(); if(old.parentNode) old.parentNode.removeChild(old); }
+    var start=performance.now();
+    (function fade(now){
+      var k=(now-start)/650;
+      if(k>=1){ if(t.parentNode) t.parentNode.removeChild(t); return; }
+      t.style.opacity=String(0.85*(1-k));
+      requestAnimationFrame(fade);
+    })(start);
+  }
+
+  function loop(){
+    x+=(tx-x)*0.22; y+=(ty-y)*0.22;
+    cur.style.transform='translate('+(x-19)+'px,'+(y-19)+'px)';
+    if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4){ raf=requestAnimationFrame(loop); }
+    else{ raf=null; }
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+
+  document.addEventListener('mousemove',function(e){
+    tx=e.clientX; ty=e.clientY;
+    if(!shown){ shown=true; x=tx; y=ty; cur.style.opacity='1'; }
+    kick();
+    var now=performance.now(), dx=tx-lastTickX, dy=ty-lastTickY;
+    if(now-lastTickT>90 && (dx*dx+dy*dy)>900){
+      spawnTick(tx,ty,Math.atan2(dy,dx)*180/Math.PI);
+      lastTickX=tx; lastTickY=ty; lastTickT=now;
+    }
+    var t=e.target;
+    var field=t.closest&&t.closest('input,textarea,select,[contenteditable]');
+    cur.style.opacity=field?'0':'1';
+    var walk=t.closest&&t.closest('.walk-wrap');
+    var hit=t.closest&&t.closest('a,button,[role="button"],.card,.proj,.faq-q,.quiz-opt,.filters button,.chip');
+    cur.classList.toggle('walk',!!walk&&!hit);
+    cur.classList.toggle('lock',!!hit);
+    label.textContent=hit?'LOCK':(walk?'SCROLL ↓':'');
+  },{passive:true});
+  document.addEventListener('mousedown',function(){cur.classList.add('down');});
+  document.addEventListener('mouseup',function(){cur.classList.remove('down');});
+  document.addEventListener('mouseleave',function(){cur.style.opacity='0';shown=false;});
+})();
