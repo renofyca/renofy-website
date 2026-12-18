@@ -87,14 +87,13 @@
   /* ---------- live project ticker ---------- */
   var ticker = document.getElementById('live-ticker');
   if(ticker && !prefersReduced){
+    /* Floating review stack: Priya (existing) + Renofy's 3 real Google
+       reviews (all 5-star, 5.0 average), summarized faithfully. */
     var items = [
-      '<b>Basement finished</b> in Mississauga · 2 days ago',
       '<b>★★★★★</b> “Flawless kitchen, zero dust.” — Priya, Vaughan',
-      '<b>New project started</b> in Burlington · today',
-      '<b>Bathroom reveal</b> in North York · 5 days ago',
-      '<b>★★★★★</b> “They finished two days early.” — Marcus, Scarborough',
-      '<b>Flooring installed</b> — 1,200 sq ft in Markham · 1 week ago',
-      '<b>★★★★★</b> “Worth every penny.” — Sofia, Toronto'
+      '<b>★★★★★</b> Main floor transformation — professional, communicative and organized; everything explained clearly. — Abhinay Kolli · Google review',
+      '<b>★★★★★</b> “Definitely recommended for your upgrades, Mine turned out just as expected.” Hardwood floors + staircase with custom iron railings. — rangineni manasa · Google review',
+      '<b>★★★★★</b> Salon cabinets — vision understood, attention to detail and craftsmanship, reasonable pricing, delivered on time. — Ruchi Bibra · Google review'
     ];
     var msg = ticker.querySelector('p');
     var i = 0, shown = 0, timer = null;
