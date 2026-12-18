@@ -337,11 +337,14 @@
 })();
 
 /* ---------- spirit level cursor ----------
-   A small builder's level follows the pointer; its bubble slides
-   with movement and settles dead-centre when still or over a
-   link/button. Desktop fine-pointer only; disabled for touch +
-   reduced motion. Native cursor is never hidden. To turn it off
-   permanently: localStorage.setItem('renofy-cursor','off'). */
+   A small builder's level follows the pointer. The bubble rests
+   OFF-centre, drifting with movement, bar slightly tilted — it
+   only becomes perfectly level (bubble dead-centre, bar flat,
+   vial glowing) while hovering a selection: link, button, nav
+   item, filter or segment. Leaving the selection, it drifts
+   off-level again. Desktop fine-pointer only; disabled for
+   touch + reduced motion. Native cursor is never hidden. To
+   turn it off permanently: localStorage.setItem('renofy-cursor','off'). */
 (function(){
   if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -364,18 +367,20 @@
     x+=(gx-x)*0.24; y+=(gy-y)*0.24;
     lvl.classList.toggle('lock',lock||!!pull);
     vel=vel*0.82+(x-px)*0.18;
-    /* level tilts with horizontal velocity, eases back to flat */
-    tilt+=(clamp(vel*1.1,-12,12)-tilt)*0.14;
-    /* bubble lags against movement, springs to centre when still/locked */
-    var target=lock?0:clamp(-vel*2.4,-10,10);
-    bxv+=(target-bx)*(lock?0.22:0.10); bxv*=0.80; bx+=bxv;
+    var locked=lock||!!pull;
+    /* bar rests at a slight tilt, perfectly horizontal only on a selection */
+    var tiltTarget=locked?0:4+clamp(vel*1.1,-9,9);
+    tilt+=(tiltTarget-tilt)*(locked?0.20:0.10);
+    /* bubble rests off-centre with a slow drift; on a selection it
+       springs dead-centre with a satisfying lock-in overshoot */
+    var drift=5+Math.sin(performance.now()/900)*2.5;
+    var target=locked?0:clamp(drift-vel*2.2,-10,10);
+    bxv+=(target-bx)*(locked?0.26:0.08); bxv*=(locked?0.72:0.84); bx+=bxv;
     scale+=(tScale-scale)*0.16;
     lvl.style.transform='translate('+(x+14)+'px,'+(y+16)+'px) rotate('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
     bub.style.transform='translateX('+bx.toFixed(2)+'px)';
-    if(Math.abs(gx-x)>0.3||Math.abs(gy-y)>0.3||Math.abs(bx)>0.05||Math.abs(bxv)>0.05||
-       Math.abs(tilt)>0.05||Math.abs(tScale-scale)>0.004){
-      raf=requestAnimationFrame(loop);
-    } else { raf=null; }
+    /* keep drifting while visible; stop when hidden */
+    if(shown){ raf=requestAnimationFrame(loop); } else { raf=null; }
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
   window.__renoCursorKick=kick;
@@ -386,7 +391,7 @@
     var t=e.target;
     var field=t.closest&&t.closest('input,textarea,select,[contenteditable]');
     lvl.style.opacity=field?'0':'1';
-    lock=!!(t.closest&&t.closest('a,button,[role="button"],.card,.proj,.faq-q,.quiz-opt,.filters button,.chip'));
+    lock=!!(t.closest&&t.closest('a,button,[role="button"],.faq-q,.quiz-opt,.chip'));
     lvl.classList.toggle('lock',lock);
     tScale=lock?1.07:1;
     kick();
