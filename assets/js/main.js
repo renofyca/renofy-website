@@ -101,8 +101,18 @@
       gCard('<b>★★★★★</b> Salon cabinets — vision understood, attention to detail and craftsmanship, reasonable pricing, delivered on time. — Ruchi Bibra · Google review')
     ];
     var msg = ticker.querySelector('p');
-    var i = 0, shown = 0, timer = null;
+    var i = 0, shown = 0, timer = null, tourInView = false;
+    /* Never crowd the walkthrough: hide the review stack while the
+       tour section is on screen, resume after it scrolls past. */
+    var tour = document.querySelector('.walk-wrap');
+    if(tour && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        tourInView = es[0].isIntersecting;
+        ticker.classList.toggle('tour-hide', tourInView);
+      },{threshold:0.04}).observe(tour);
+    }
     function show(){
+      if(tourInView){ timer = setTimeout(show, 1400); return; }
       msg.innerHTML = items[i % items.length];
       ticker.classList.add('show');
       i++; shown++;

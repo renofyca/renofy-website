@@ -961,3 +961,17 @@ body .cat-page .tool,body .cat-page .menu-btn{
 }
 @media (hover:none),(pointer:coarse){#reno-cursor,.rc-tick{display:none!important}}
 @media (prefers-reduced-motion:reduce){#reno-cursor,.rc-tick{display:none!important}}
+
+/* ---------- review stack: compact, never crowds the walkthrough ---------- */
+#live-ticker{
+  max-width:282px;padding:.65rem 2rem .65rem .85rem;border-radius:24px;gap:.55rem;
+  transition:transform .6s var(--ease),opacity .45s ease;
+}
+#live-ticker p{font-size:.76rem;line-height:1.42}
+#live-ticker .lt-dot{flex-basis:8px;height:8px;margin-top:5px}
+#live-ticker .lt-google{font-size:.6rem;margin-top:.3rem}
+#live-ticker.tour-hide{opacity:0!important;pointer-events:none;transform:translateY(24px)}
+@media(max-width:640px){
+  /* keep clear of chat FAB (right, bottom 82px) and to-top (right, bottom 18px) */
+  #live-ticker{left:12px;right:auto;max-width:min(282px,calc(100vw - 104px));bottom:18px}
+}
