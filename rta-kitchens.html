@@ -521,8 +521,8 @@
 
         <div class="door-preview reveal" id="doorPreview" style="--door-tint:#2a3c55">
           <div class="door-scene" role="img" aria-label="Kitchen preview — same kitchen rendered in the selected door colour">
-            <img class="scene-img on" id="sceneImgA" src="assets/rta-renders/BSS.webp?v=reg16" alt="">
-            <img class="scene-img" id="sceneImgB" src="assets/rta-renders/BSS.webp?v=reg16" alt="">
+            <img class="scene-img on" id="sceneImgA" src="assets/rta-renders/BSS.webp?v=reg17" alt="">
+            <img class="scene-img" id="sceneImgB" src="assets/rta-renders/BSS.webp?v=reg17" alt="">
           </div>
           <div class="door-selected">
             <img id="doorSelectedImg" src="assets/rta-doors/BSS.webp" alt="Blue Single Shaker (BSS) cabinet door">
@@ -679,7 +679,7 @@
     card.addEventListener('click',function(){
       cards.forEach(function(c){c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
       card.classList.add('selected');card.setAttribute('aria-pressed','true');
-      swapScene('sceneImgA','sceneImgB','assets/rta-renders/'+card.getAttribute('data-code')+'.webp?v=reg16');
+      swapScene('sceneImgA','sceneImgB','assets/rta-renders/'+card.getAttribute('data-code')+'.webp?v=reg17');
       img.src='assets/rta-doors/'+card.getAttribute('data-code')+'.webp';
       img.alt=card.getAttribute('data-name')+' ('+card.getAttribute('data-code')+') cabinet door';
       name.textContent=card.getAttribute('data-name');
