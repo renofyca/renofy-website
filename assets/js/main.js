@@ -66,7 +66,7 @@
         var r = btn.getBoundingClientRect();
         var x = e.clientX - r.left - r.width/2;
         var y = e.clientY - r.top - r.height/2;
-        btn.style.transform = 'translate('+(x*.22)+'px,'+(y*.28)+'px)';
+        btn.style.transform = 'scale(1.06) rotate(-1deg)'; /* Mii Boba button hover, not magnetic drift */
       });
       btn.addEventListener('mouseleave',function(){ btn.style.transform=''; });
     });
