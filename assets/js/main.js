@@ -59,18 +59,92 @@
     toTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:prefersReduced?'auto':'smooth'}); });
   }
 
-  /* ---------- magnetic buttons (desktop only) ---------- */
+  /* ---------- magnetic CTA buttons (desktop only) ----------
+     Agency-style gentle attraction: within ~90px the nearest CTA
+     leans a few px toward the pointer (max 7px, springy lerp) and
+     the spirit-level cursor feels a slight pull toward its centre
+     (published on window.__renoMagnetPull for the cursor loop).
+     Offset rides CSS vars --mx/--my so the Mii Boba hover
+     scale/rotate composes instead of fighting. Springs back on
+     leave; transform-only, no layout shift, clicks stay accurate. */
   if(finePointer && !prefersReduced){
-    document.querySelectorAll('.magnetic').forEach(function(btn){
-      btn.addEventListener('mousemove',function(e){
-        var r = btn.getBoundingClientRect();
-        var x = e.clientX - r.left - r.width/2;
-        var y = e.clientY - r.top - r.height/2;
-        btn.style.transform = 'scale(1.06) rotate(-1deg)'; /* Mii Boba button hover, not magnetic drift */
-      });
-      btn.addEventListener('mouseleave',function(){ btn.style.transform=''; });
-    });
+    var magBtns = Array.prototype.slice.call(
+      document.querySelectorAll('.btn,.walk-cta'));
+    var mPx = -9999, mPy = -9999, mRaf = null, mDirty = false;
+    var mActive = null; /* {el,ox,oy,tx,ty} */
+    var mReturning = []; /* previous buttons springing back to rest */
+    function mClamp(v,a,b){ return v<a?a:(v>b?b:v); }
+    function mLoop(){
+      mRaf = null;
+      /* batch reads first, then writes — no layout thrash */
+      var best = null, bestDist = 90, bestCx = 0, bestCy = 0;
+      for(var i=0;i<magBtns.length;i++){
+        var r = magBtns[i].getBoundingClientRect();
+        if(!r.width || r.width > 420 || r.bottom < -100 || r.top > innerHeight + 100) continue; /* skip full-width submits */
+        var ex = Math.max(r.left - mPx, 0, mPx - r.right);
+        var ey = Math.max(r.top - mPy, 0, mPy - r.bottom);
+        var d = Math.sqrt(ex*ex + ey*ey);
+        if(d < bestDist){
+          bestDist = d; best = magBtns[i];
+          bestCx = r.left + r.width/2; bestCy = r.top + r.height/2;
+        }
+      }
+      var settling = false;
+      if(best && (!mActive || mActive.el !== best)){
+        if(mActive){ mActive.tx = 0; mActive.ty = 0; mReturning.push(mActive); }
+        mActive = {el:best, ox:0, oy:0, tx:0, ty:0};
+        best.classList.add('magnet-on');
+      }
+      for(var j=mReturning.length-1;j>=0;j--){
+        var rb = mReturning[j];
+        rb.ox += (0 - rb.ox)*0.18; rb.oy += (0 - rb.oy)*0.18;
+        if(Math.abs(rb.ox) < 0.05 && Math.abs(rb.oy) < 0.05){
+          rb.el.classList.remove('magnet-on');
+          rb.el.style.removeProperty('--mx');
+          rb.el.style.removeProperty('--my');
+          mReturning.splice(j,1);
+        } else {
+          rb.el.style.setProperty('--mx', rb.ox.toFixed(2)+'px');
+          rb.el.style.setProperty('--my', rb.oy.toFixed(2)+'px');
+          settling = true;
+        }
+      }
+      if(mActive){
+        if(best === mActive.el){
+          var s = 1 - bestDist/90; /* 1 inside the button */
+          var pull = 0.35 + 0.65*s;
+          /* centre without current offset, so no feedback drift */
+          var cx = bestCx - mActive.ox, cy = bestCy - mActive.oy;
+          mActive.tx = mClamp((mPx - cx)*0.14, -7, 7) * pull;
+          mActive.ty = mClamp((mPy - cy)*0.14, -7, 7) * pull;
+          window.__renoMagnetPull = {x:cx + mActive.ox, y:cy + mActive.oy, s:s};
+          if(window.__renoCursorKick) window.__renoCursorKick();
+        } else {
+          mActive.tx = 0; mActive.ty = 0;
+          window.__renoMagnetPull = null;
+        }
+        mActive.ox += (mActive.tx - mActive.ox)*0.18;
+        mActive.oy += (mActive.ty - mActive.oy)*0.18;
+        if(Math.abs(mActive.tx - mActive.ox) > 0.05 ||
+           Math.abs(mActive.ty - mActive.oy) > 0.05) settling = true;
+        mActive.el.style.setProperty('--mx', mActive.ox.toFixed(2)+'px');
+        mActive.el.style.setProperty('--my', mActive.oy.toFixed(2)+'px');
+        if(!best && !settling && Math.abs(mActive.ox) < 0.05 && Math.abs(mActive.oy) < 0.05){
+          mActive.el.classList.remove('magnet-on');
+          mActive.el.style.removeProperty('--mx');
+          mActive.el.style.removeProperty('--my');
+          mActive = null;
+        }
+      }
+      if(mDirty || settling){ mDirty = false; mRaf = requestAnimationFrame(mLoop); }
+    }
+    function mKick(){ mDirty = true; if(!mRaf) mRaf = requestAnimationFrame(mLoop); }
+    addEventListener('mousemove', function(e){ mPx = e.clientX; mPy = e.clientY; mKick(); }, {passive:true});
+    addEventListener('scroll', mKick, {passive:true});
+    document.addEventListener('mouseleave', function(){ mPx = -9999; mPy = -9999; mKick(); });
+  }
 
+  if(finePointer && !prefersReduced){
     /* ambient cursor glow */
     var glow = document.createElement('div');
     glow.id = 'cursor-glow';
@@ -284,7 +358,11 @@
   function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
   function loop(){
     var px=x;
-    x+=(tx-x)*0.24; y+=(ty-y)*0.24;
+    /* magnetic buttons gently pull the level toward their centre */
+    var pull=window.__renoMagnetPull, gx=tx, gy=ty;
+    if(pull){ gx+=(pull.x-tx)*0.14*pull.s; gy+=(pull.y-ty)*0.14*pull.s; }
+    x+=(gx-x)*0.24; y+=(gy-y)*0.24;
+    lvl.classList.toggle('lock',lock||!!pull);
     vel=vel*0.82+(x-px)*0.18;
     /* level tilts with horizontal velocity, eases back to flat */
     tilt+=(clamp(vel*1.1,-12,12)-tilt)*0.14;
@@ -294,12 +372,13 @@
     scale+=(tScale-scale)*0.16;
     lvl.style.transform='translate('+(x+14)+'px,'+(y+16)+'px) rotate('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
     bub.style.transform='translateX('+bx.toFixed(2)+'px)';
-    if(Math.abs(tx-x)>0.3||Math.abs(ty-y)>0.3||Math.abs(bx)>0.05||Math.abs(bxv)>0.05||
+    if(Math.abs(gx-x)>0.3||Math.abs(gy-y)>0.3||Math.abs(bx)>0.05||Math.abs(bxv)>0.05||
        Math.abs(tilt)>0.05||Math.abs(tScale-scale)>0.004){
       raf=requestAnimationFrame(loop);
     } else { raf=null; }
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+  window.__renoCursorKick=kick;
 
   document.addEventListener('mousemove',function(e){
     tx=e.clientX; ty=e.clientY;

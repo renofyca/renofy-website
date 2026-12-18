@@ -48,10 +48,12 @@
   /* Mii Boba solid pill button, Renofy teal */
   background:var(--teal);color:#04211d;border:none;box-shadow:none;
   letter-spacing:.02em;text-transform:none;font-size:.95rem;
+  transform:translate(var(--mx,0px),var(--my,0px));
   transition:transform .3s var(--ease),border-color .3s;
 }
-.walk-cta:hover{transform:scale(1.06) rotate(-1deg);background:#2bf0d8}
-.walk-cta:active{transform:scale(.94)}
+.walk-cta.magnet-on{transition:border-color .3s}
+.walk-cta:hover{transform:translate(var(--mx,0px),var(--my,0px)) scale(1.06) rotate(-1deg);background:#2bf0d8}
+.walk-cta:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.94)}
 @media (max-width:760px){.walk-cta{display:none}}
 
 /* bottom meta: hint · progress · counter */
