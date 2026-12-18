@@ -262,27 +262,40 @@
   }
 })();
 
-/* ---------- blueprint spotlight cursor ----------
-   Soft light + revealed blueprint grid follows the pointer.
-   Desktop fine-pointer only; disabled for touch + reduced motion.
-   Native cursor is never hidden. To turn it off permanently:
-   localStorage.setItem('renofy-cursor','off') — or just ask Muse. */
+/* ---------- spirit level cursor ----------
+   A small builder's level follows the pointer; its bubble slides
+   with movement and settles dead-centre when still or over a
+   link/button. Desktop fine-pointer only; disabled for touch +
+   reduced motion. Native cursor is never hidden. To turn it off
+   permanently: localStorage.setItem('renofy-cursor','off'). */
 (function(){
   if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try{ if(localStorage.getItem('renofy-cursor')==='off') return; }catch(e){}
 
-  var spot=document.createElement('div');
-  spot.id='reno-spot'; spot.setAttribute('aria-hidden','true');
-  document.body.appendChild(spot);
+  var lvl=document.createElement('div');
+  lvl.id='reno-level'; lvl.setAttribute('aria-hidden','true');
+  lvl.innerHTML='<span class="vial"><span class="bub"></span></span>';
+  document.body.appendChild(lvl);
+  var bub=lvl.querySelector('.bub');
 
-  var R=180, tx=-400,ty=-400,x=-400,y=-400,shown=false,raf=null,scale=1,tScale=1;
+  var tx=-200,ty=-200,x=-200,y=-200,shown=false,raf=null;
+  var vel=0,tilt=0,bx=0,bxv=0,lock=false,scale=1,tScale=1;
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
   function loop(){
-    x+=(tx-x)*0.16; y+=(ty-y)*0.16; scale+=(tScale-scale)*0.14;
-    spot.style.transform='translate('+(x-R)+'px,'+(y-R)+'px) scale('+scale.toFixed(3)+')';
-    /* anchor grid to viewport so lines stay put as light moves */
-    spot.style.backgroundPosition='0 0,'+(-(x-R))+'px '+(-(y-R))+'px,'+(-(x-R))+'px '+(-(y-R))+'px';
-    if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4||Math.abs(tScale-scale)>0.004){
+    var px=x;
+    x+=(tx-x)*0.24; y+=(ty-y)*0.24;
+    vel=vel*0.82+(x-px)*0.18;
+    /* level tilts with horizontal velocity, eases back to flat */
+    tilt+=(clamp(vel*1.1,-12,12)-tilt)*0.14;
+    /* bubble lags against movement, springs to centre when still/locked */
+    var target=lock?0:clamp(-vel*2.4,-10,10);
+    bxv+=(target-bx)*(lock?0.22:0.10); bxv*=0.80; bx+=bxv;
+    scale+=(tScale-scale)*0.16;
+    lvl.style.transform='translate('+(x+14)+'px,'+(y+16)+'px) rotate('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
+    bub.style.transform='translateX('+bx.toFixed(2)+'px)';
+    if(Math.abs(tx-x)>0.3||Math.abs(ty-y)>0.3||Math.abs(bx)>0.05||Math.abs(bxv)>0.05||
+       Math.abs(tilt)>0.05||Math.abs(tScale-scale)>0.004){
       raf=requestAnimationFrame(loop);
     } else { raf=null; }
   }
@@ -293,13 +306,13 @@
     if(!shown){ shown=true; x=tx; y=ty; }
     var t=e.target;
     var field=t.closest&&t.closest('input,textarea,select,[contenteditable]');
-    spot.style.opacity=field?'0':'1';
-    var hit=t.closest&&t.closest('a,button,[role="button"],.card,.proj,.faq-q,.quiz-opt,.filters button,.chip');
-    spot.classList.toggle('lock',!!hit);
-    tScale=hit?0.82:1;
+    lvl.style.opacity=field?'0':'1';
+    lock=!!(t.closest&&t.closest('a,button,[role="button"],.card,.proj,.faq-q,.quiz-opt,.filters button,.chip'));
+    lvl.classList.toggle('lock',lock);
+    tScale=lock?1.07:1;
     kick();
   },{passive:true});
-  document.addEventListener('mouseleave',function(){spot.style.opacity='0';shown=false;});
+  document.addEventListener('mouseleave',function(){lvl.style.opacity='0';shown=false;});
 })();
 
 /* ---------- sliding selection pill (OPPEIN calculator style) ----------
