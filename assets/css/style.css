@@ -1154,3 +1154,27 @@ body[data-page="estimate"] input[type=range]::-moz-range-track{
     background:#1c2126;backdrop-filter:none;-webkit-backdrop-filter:none;
   }
 }
+
+/* ---------- FAQ: minimal flat outline (Dec 18, Varun) ----------
+   Same treatment as contact/estimator: flat translucent rows,
+   one clean edge, no grey gradient slabs, no tray behind.
+   Applies to .faq-item accordions and .faq-list details. */
+.faq-item,
+body .faq-list details.card{
+  background:var(--flat-bg);
+  border:1px solid var(--flat-edge);
+  border-radius:28px;
+  box-shadow:none;
+}
+.faq-item:hover,
+body .faq-list details.card:hover{transform:none;border-color:rgba(0,229,204,.4)}
+.faq-item.open,
+body .faq-list details.card[open]{border-color:rgba(0,229,204,.5)}
+.faq-q .pm,
+body .faq-list summary .pm{
+  background:transparent;
+  border:1px solid var(--flat-edge);
+  box-shadow:none;
+  color:var(--teal);
+}
+.faq-item.open .pm{background:transparent;border-color:var(--teal)}

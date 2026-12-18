@@ -250,7 +250,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,500&family=Didact+Gothic&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=52">
+<link rel="stylesheet" href="assets/css/style.css?v=53">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="assets/favicon-180.png?v=2">
 <style>
@@ -316,6 +316,18 @@
     .rta-page .range-card.small .range-copy h3{font-size:29px}
     .rta-page .series-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
     .rta-page .series-list span{font-size:11px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;background:rgba(10,10,12,.38)}
+
+
+    /* door colours: individual door pictures, clean white cards, no tray */
+    .rta-page .door-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .rta-page .door-card{margin:0;background:#fff;border:1.5px solid var(--bub-border);border-radius:28px;overflow:hidden;box-shadow:var(--bub-edge),0 18px 40px rgba(0,0,0,.42);transition:transform .22s ease,border-color .22s ease}
+    .rta-page .door-card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:rgba(0,229,204,.45)}
+    .rta-page .door-card img{width:100%;height:auto}
+    .rta-page .door-card figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 18px 16px}
+    .rta-page .door-card strong{font-size:15px;font-weight:700;color:#141419}
+    .rta-page .door-card span{font-size:11px;font-weight:700;letter-spacing:.16em;color:#6d6d7a}
+    @media(max-width:820px){.rta-page .door-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(prefers-reduced-motion:reduce){.rta-page .door-card{transition:none}.rta-page .door-card:hover{transform:none}}
 
     /* construction */
     .rta-page .construction-grid{display:grid;grid-template-columns:1fr 1fr;gap:74px;align-items:center}
@@ -468,6 +480,32 @@
               <div class="range-copy"><small>Modern performance</small><h3>Urban & Signature</h3><p>Five-day pick-up selections, including anti-yellowing and anti-fingerprint finishes.</p></div>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doors" id="door-colours">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Door colours</div><h2 class="display">Sixteen door <span class="script">colours.</span></h2></div>
+        </div>
+        <div class="door-grid">
+          <figure class="door-card reveal"><img src="assets/rta-doors/SSW.webp" alt="Slim Shaker White (SSW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Slim Shaker White</strong><span>SSW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/WSS.webp" alt="White Single Shaker (WSS) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>White Single Shaker</strong><span>WSS</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/GSS.webp" alt="Gray Single Shaker (GSS) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Gray Single Shaker</strong><span>GSS</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/BSS.webp" alt="Blue Single Shaker (BSS) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Blue Single Shaker</strong><span>BSS</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PMA.webp" alt="Matt Ash (PMA) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Matt Ash</strong><span>PMA</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PMB.webp" alt="Matt Black (PMB) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Matt Black</strong><span>PMB</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PMG.webp" alt="Matt Gray (PMG) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Matt Gray</strong><span>PMG</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PMW.webp" alt="Matt White (PMW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Matt White</strong><span>PMW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PGW.webp" alt="Glossy White (PGW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Glossy White</strong><span>PGW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PGA.webp" alt="Glossy Ash (PGA) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Glossy Ash</strong><span>PGA</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/PGG.webp" alt="Glossy Gray (PGG) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Glossy Gray</strong><span>PGG</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/KNW.webp" alt="Shaker Natural Wood (KNW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Shaker Natural Wood</strong><span>KNW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/SPW.webp" alt="Shaker Pure White (SPW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Shaker Pure White</strong><span>SPW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/MPW.webp" alt="Pure White (MPW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Pure White</strong><span>MPW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/MNW.webp" alt="Natural Wood (MNW) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Natural Wood</strong><span>MNW</span></figcaption></figure>
+          <figure class="door-card reveal"><img src="assets/rta-doors/MSO.webp" alt="Smoked Oak (MSO) cabinet door" loading="lazy" width="900" height="1004"><figcaption><strong>Smoked Oak</strong><span>MSO</span></figcaption></figure>
         </div>
       </div>
     </section>
