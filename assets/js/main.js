@@ -262,7 +262,7 @@
   }
 })();
 
-/* ---------- construction cursor: blueprint crosshair ----------
+/* ---------- construction cursor: tape measure ----------
    Desktop fine-pointer only; disabled for touch + reduced motion.
    Native cursor is never hidden. To turn it off permanently:
    localStorage.setItem('renofy-cursor','off') — or just ask Muse. */
@@ -273,7 +273,7 @@
 
   var cur=document.createElement('div');
   cur.id='reno-cursor'; cur.setAttribute('aria-hidden','true');
-  cur.innerHTML='<span class="rc-ring"></span><span class="rc-dot"></span><span class="rc-label"></span>';
+  cur.innerHTML='<span class="rc-ring"></span><span class="rc-tape"></span><span class="rc-case"></span><span class="rc-label"></span>';
   document.body.appendChild(cur);
   var label=cur.querySelector('.rc-label');
 
@@ -296,7 +296,7 @@
 
   function loop(){
     x+=(tx-x)*0.22; y+=(ty-y)*0.22;
-    cur.style.transform='translate('+(x-19)+'px,'+(y-19)+'px)';
+    cur.style.transform='translate('+(x-22)+'px,'+(y-22)+'px)';
     if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4){ raf=requestAnimationFrame(loop); }
     else{ raf=null; }
   }
@@ -318,7 +318,7 @@
     var hit=t.closest&&t.closest('a,button,[role="button"],.card,.proj,.faq-q,.quiz-opt,.filters button,.chip');
     cur.classList.toggle('walk',!!walk&&!hit);
     cur.classList.toggle('lock',!!hit);
-    label.textContent=hit?'LOCK':(walk?'SCROLL ↓':'');
+    label.textContent=walk&&!hit?'SCROLL ↓':'';
   },{passive:true});
   document.addEventListener('mousedown',function(){cur.classList.add('down');});
   document.addEventListener('mouseup',function(){cur.classList.remove('down');});
