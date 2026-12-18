@@ -953,6 +953,7 @@ body .cat-page .tool,body .cat-page .menu-btn{
 #reno-level .bub{
   position:absolute;left:50%;top:1px;width:10px;height:10px;margin-left:-5px;
   border-radius:50%;will-change:transform;
+  transform:translateX(var(--bx,0px));
   background:radial-gradient(circle at 35% 30%,#d8fff8,#00e5cc 55%,#00b39e);
   box-shadow:0 0 7px rgba(0,229,204,.8);
 }
@@ -960,6 +961,25 @@ body .cat-page .tool,body .cat-page .menu-btn{
 #reno-level.lock .vial{
   border-color:rgba(0,229,204,.95);
   box-shadow:0 0 12px rgba(0,229,204,.55),inset 0 1px 2px rgba(0,0,0,.35);
+}
+/* click confirmation: bubble pulses, one soft ripple ring */
+#reno-level .ripple{
+  position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;
+  border:1.5px solid rgba(0,229,204,.8);opacity:0;
+  transform:translate(-50%,-50%) scale(.4);
+}
+#reno-level.confirm .ripple{animation:reno-confirm-ripple .38s ease-out}
+#reno-level.confirm .bub{animation:reno-confirm-bub .38s ease-out}
+#reno-level.confirm .vial{box-shadow:0 0 18px rgba(0,229,204,.85),inset 0 1px 2px rgba(0,0,0,.35)}
+@keyframes reno-confirm-ripple{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.4)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}
+}
+@keyframes reno-confirm-bub{
+  0%{transform:translateX(var(--bx,0px)) scale(1)}
+  35%{transform:translateX(var(--bx,0px)) scale(1.45)}
+  65%{transform:translateX(var(--bx,0px)) scale(.92)}
+  100%{transform:translateX(var(--bx,0px)) scale(1)}
 }
 @media (hover:none),(pointer:coarse){#reno-level{display:none!important}}
 @media (prefers-reduced-motion:reduce){#reno-level{display:none!important}}

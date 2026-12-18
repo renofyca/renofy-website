@@ -70,6 +70,8 @@
   if(finePointer && !prefersReduced){
     var magBtns = Array.prototype.slice.call(
       document.querySelectorAll('.btn,.walk-cta'));
+    var selEls = Array.prototype.slice.call(document.querySelectorAll(
+      '.btn,.walk-cta,.nav-links a,.filters button,.seg button'));
     var mPx = -9999, mPy = -9999, mRaf = null, mDirty = false;
     var mActive = null; /* {el,ox,oy,tx,ty} */
     var mReturning = []; /* previous buttons springing back to rest */
@@ -78,6 +80,20 @@
       mRaf = null;
       /* batch reads first, then writes — no layout thrash */
       var best = null, bestDist = 90, bestCx = 0, bestCy = 0;
+      /* approach: nearest selectable within 120px -> level rotates
+         toward its alignment, proportionally to proximity */
+      var apDist = 120, apVert = false;
+      for(var k=0;k<selEls.length;k++){
+        var sr = selEls[k].getBoundingClientRect();
+        if(!sr.width || sr.bottom < -100 || sr.top > innerHeight + 100) continue;
+        var sex = Math.max(sr.left - mPx, 0, mPx - sr.right);
+        var sey = Math.max(sr.top - mPy, 0, mPy - sr.bottom);
+        var sd = Math.sqrt(sex*sex + sey*sey);
+        if(sd < apDist){ apDist = sd; apVert = sr.height > sr.width*1.5; }
+      }
+      window.__renoApproach = apDist < 120
+        ? {s:1 - apDist/120, vertical:apVert} : null;
+      if(window.__renoCursorKick) window.__renoCursorKick();
       for(var i=0;i<magBtns.length;i++){
         var r = magBtns[i].getBoundingClientRect();
         if(!r.width || r.width > 420 || r.bottom < -100 || r.top > innerHeight + 100) continue; /* skip full-width submits */
@@ -352,7 +368,7 @@
 
   var lvl=document.createElement('div');
   lvl.id='reno-level'; lvl.setAttribute('aria-hidden','true');
-  lvl.innerHTML='<span class="vial"><span class="bub"></span></span>';
+  lvl.innerHTML='<span class="ripple"></span><span class="vial"><span class="bub"></span></span>';
   document.body.appendChild(lvl);
   var bub=lvl.querySelector('.bub');
 
@@ -365,20 +381,26 @@
     var pull=window.__renoMagnetPull, gx=tx, gy=ty;
     if(pull){ gx+=(pull.x-tx)*0.14*pull.s; gy+=(pull.y-ty)*0.14*pull.s; }
     x+=(gx-x)*0.24; y+=(gy-y)*0.24;
-    lvl.classList.toggle('lock',lock||!!pull);
+    lvl.classList.toggle('lock',lock); /* glow/level only on actual hover */
     vel=vel*0.82+(x-px)*0.18;
-    var locked=lock||!!pull;
-    /* bar rests at a slight tilt, perfectly horizontal only on a selection */
-    var tiltTarget=locked?0:4+clamp(vel*1.1,-9,9);
-    tilt+=(tiltTarget-tilt)*(locked?0.20:0.10);
-    /* bubble rests off-centre with a slow drift; on a selection it
-       springs dead-centre with a satisfying lock-in overshoot */
+    var locked=lock; /* magnetic pull attracts position only; snap/centre waits for entry */
+    var ap=window.__renoApproach;
+    /* approach: rotate gently toward the element's alignment as
+       proximity grows; enter: snap exactly horizontal (vertical
+       for tall elements); away: slight resting tilt, not level */
+    var align=(ap&&ap.vertical)||(locked&&ap&&ap.vertical)?90:0;
+    var resting=4+clamp(vel*1.1,-9,9);
+    var tiltTarget=locked?align:(ap?resting*(1-ap.s)+align*ap.s:resting);
+    tilt+=(tiltTarget-tilt)*(locked?0.22:0.10);
+    /* bubble rests off-centre drifting, eases toward centre on
+       approach, springs dead-centre on selection lock-in */
     var drift=5+Math.sin(performance.now()/900)*2.5;
+    if(ap&&!locked) drift*=1-ap.s*0.7;
     var target=locked?0:clamp(drift-vel*2.2,-10,10);
     bxv+=(target-bx)*(locked?0.26:0.08); bxv*=(locked?0.72:0.84); bx+=bxv;
     scale+=(tScale-scale)*0.16;
     lvl.style.transform='translate('+(x+14)+'px,'+(y+16)+'px) rotate('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
-    bub.style.transform='translateX('+bx.toFixed(2)+'px)';
+    bub.style.setProperty('--bx',bx.toFixed(2)+'px');
     /* keep drifting while visible; stop when hidden */
     if(shown){ raf=requestAnimationFrame(loop); } else { raf=null; }
   }
@@ -397,6 +419,15 @@
     kick();
   },{passive:true});
   document.addEventListener('mouseleave',function(){lvl.style.opacity='0';shown=false;});
+  /* click on a selection: subtle confirmation pulse */
+  document.addEventListener('mousedown',function(e){
+    var t=e.target;
+    if(!(t.closest&&t.closest('a,button,[role="button"],.faq-q,.quiz-opt,.chip'))) return;
+    lvl.classList.remove('confirm');
+    void lvl.offsetWidth; /* restart animation */
+    lvl.classList.add('confirm');
+    setTimeout(function(){ lvl.classList.remove('confirm'); },400);
+  },{passive:true});
 })();
 
 /* ---------- sliding selection pill (OPPEIN calculator style) ----------
