@@ -654,6 +654,10 @@ body{
 
 /* ---------- floating pill nav (the Mii Boba nav, Renofy colours) ---------- */
 #site-header{
+  /* Mii Boba structure: fixed, detached from the top edge,
+     flex-centred, click-through except the pill itself */
+  position:fixed;inset:0 0 auto 0;z-index:900;
+  display:flex;justify-content:center;
   background:transparent;border-bottom:0;box-shadow:none;
   backdrop-filter:none;-webkit-backdrop-filter:none;
   height:auto;padding:.7rem .9rem 0;pointer-events:none;
@@ -661,6 +665,7 @@ body{
 #site-header.scrolled{background:transparent;border-bottom:0}
 .nav-inner{
   pointer-events:auto;height:auto;min-height:64px;
+  width:fit-content;max-width:calc(100vw - 1.8rem);margin:0 auto;gap:.4rem;
   padding:.35rem .45rem .35rem 1.1rem;border-radius:999px;
   background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10)),rgba(14,14,19,.55);
   backdrop-filter:var(--bub-blur);-webkit-backdrop-filter:var(--bub-blur);
@@ -691,6 +696,10 @@ body{
   }
   .nav-links a{display:block;padding:.75rem 1rem;border-bottom:0}
 }
+
+.hero{padding-top:calc(var(--header-h) + 3.4rem)}
+.page-hero{padding-top:calc(var(--header-h) + 3.2rem)}
+.walk-head{top:calc(var(--header-h) + 26px)}
 
 /* ---------- kicker: rotated pill badge ---------- */
 .kicker{
