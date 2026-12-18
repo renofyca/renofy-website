@@ -334,7 +334,10 @@
     /* door visualizer: tint overlay (multiply) clipped to cabinet fronts */
     .rta-page .door-preview{display:grid;grid-template-columns:2.2fr 1fr;gap:18px;margin-bottom:18px}
     .rta-page .door-scene{position:relative;border:1.5px solid var(--bub-border);border-radius:32px;overflow:hidden;box-shadow:var(--bub-edge),0 18px 40px rgba(0,0,0,.42)}
-    .rta-page .door-scene{min-height:420px}.rta-page .door-scene canvas{display:block;width:100%;height:100%}.rta-page .door-scene img{width:100%;height:100%;object-fit:cover}
+    .rta-page .door-scene{aspect-ratio:1600/1120;background:#e6e2da}
+    .rta-page .door-scene .scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+    .rta-page .door-scene .scene-img.on{opacity:1}
+    @media(prefers-reduced-motion:reduce){.rta-page .door-scene .scene-img{transition:none}}
     .rta-page .door-selected{background:#fff;border:1.5px solid var(--bub-border);border-radius:32px;overflow:hidden;box-shadow:var(--bub-edge),0 18px 40px rgba(0,0,0,.42);display:flex;flex-direction:column}
     .rta-page .door-selected img{width:100%;flex:1;object-fit:contain;min-height:0}
     .rta-page .door-selected-name{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 18px 4px}
@@ -516,11 +519,14 @@
         </div>
 
         <div class="door-preview reveal" id="doorPreview" style="--door-tint:#2a3c55">
-          <div class="door-scene" id="doorScene" role="img" aria-label="3D kitchen preview — door style and colour change with your selection"></div>
+          <div class="door-scene" role="img" aria-label="Kitchen preview — same kitchen rendered in the selected door colour">
+            <img class="scene-img on" id="sceneImgA" src="assets/rta-renders/BSS.webp" alt="">
+            <img class="scene-img" id="sceneImgB" src="assets/rta-renders/BSS.webp" alt="">
+          </div>
           <div class="door-selected">
             <img id="doorSelectedImg" src="assets/rta-doors/BSS.webp" alt="Blue Single Shaker (BSS) cabinet door">
             <div class="door-selected-name"><strong id="doorSelectedName">Blue Single Shaker</strong><span id="doorSelectedCode">BSS</span></div>
-            <p class="door-note">Tap a door colour below — the 3D kitchen updates its door style and finish. Preview is approximate — see door sample for exact colour.</p>
+            <p class="door-note">Tap a door colour below — same kitchen, rendered in that door. Preview is approximate — see door sample for exact colour.</p>
           </div>
         </div>
         <div class="door-grid">
@@ -528,25 +534,8 @@
           <button type="button" class="door-card reveal" data-code="WSS" data-name="White Single Shaker" data-tint="#d5d4d8" aria-pressed="false" aria-label="Preview White Single Shaker (WSS)"><img src="assets/rta-doors/WSS.webp" alt="White Single Shaker (WSS) cabinet door" loading="lazy"><span class="door-cap"><strong>White Single Shaker</strong><span>WSS</span></span></button>
           <button type="button" class="door-card reveal" data-code="GSS" data-name="Gray Single Shaker" data-tint="#7b7a7d" aria-pressed="false" aria-label="Preview Gray Single Shaker (GSS)"><img src="assets/rta-doors/GSS.webp" alt="Gray Single Shaker (GSS) cabinet door" loading="lazy"><span class="door-cap"><strong>Gray Single Shaker</strong><span>GSS</span></span></button>
           <button type="button" class="door-card reveal selected" data-code="BSS" data-name="Blue Single Shaker" data-tint="#3a475a" aria-pressed="true" aria-label="Preview Blue Single Shaker (BSS)"><img src="assets/rta-doors/BSS.webp" alt="Blue Single Shaker (BSS) cabinet door" loading="lazy"><span class="door-cap"><strong>Blue Single Shaker</strong><span>BSS</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PMA" data-name="Matt Ash" data-tint="#b1b2b4" aria-pressed="false" aria-label="Preview Matt Ash (PMA)"><img src="assets/rta-doors/PMA.webp" alt="Matt Ash (PMA) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Ash</strong><span>PMA</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PMB" data-name="Matt Black" data-tint="#737376" aria-pressed="false" aria-label="Preview Matt Black (PMB)"><img src="assets/rta-doors/PMB.webp" alt="Matt Black (PMB) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Black</strong><span>PMB</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PMG" data-name="Matt Gray" data-tint="#838387" aria-pressed="false" aria-label="Preview Matt Gray (PMG)"><img src="assets/rta-doors/PMG.webp" alt="Matt Gray (PMG) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Gray</strong><span>PMG</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PMW" data-name="Matt White" data-tint="#ececed" aria-pressed="false" aria-label="Preview Matt White (PMW)"><img src="assets/rta-doors/PMW.webp" alt="Matt White (PMW) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt White</strong><span>PMW</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PGW" data-name="Glossy White" data-tint="#e5e6e8" aria-pressed="false" aria-label="Preview Glossy White (PGW)"><img src="assets/rta-doors/PGW.webp" alt="Glossy White (PGW) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy White</strong><span>PGW</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PGA" data-name="Glossy Ash" data-tint="#a6abab" aria-pressed="false" aria-label="Preview Glossy Ash (PGA)"><img src="assets/rta-doors/PGA.webp" alt="Glossy Ash (PGA) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy Ash</strong><span>PGA</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PGG" data-name="Glossy Gray" data-tint="#7c7f83" aria-pressed="false" aria-label="Preview Glossy Gray (PGG)"><img src="assets/rta-doors/PGG.webp" alt="Glossy Gray (PGG) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy Gray</strong><span>PGG</span></span></button>
           <button type="button" class="door-card reveal" data-code="KNW" data-name="Shaker Natural Wood" data-tint="#b39c86" aria-pressed="false" aria-label="Preview Shaker Natural Wood (KNW)"><img src="assets/rta-doors/KNW.webp" alt="Shaker Natural Wood (KNW) cabinet door" loading="lazy"><span class="door-cap"><strong>Shaker Natural Wood</strong><span>KNW</span></span></button>
           <button type="button" class="door-card reveal" data-code="SPW" data-name="Shaker Pure White" data-tint="#cbcbcb" aria-pressed="false" aria-label="Preview Shaker Pure White (SPW)"><img src="assets/rta-doors/SPW.webp" alt="Shaker Pure White (SPW) cabinet door" loading="lazy"><span class="door-cap"><strong>Shaker Pure White</strong><span>SPW</span></span></button>
-          <button type="button" class="door-card reveal" data-code="MPW" data-name="Pure White" data-tint="#e6e5e1" aria-pressed="false" aria-label="Preview Pure White (MPW)"><img src="assets/rta-doors/MPW.webp" alt="Pure White (MPW) cabinet door" loading="lazy"><span class="door-cap"><strong>Pure White</strong><span>MPW</span></span></button>
-          <button type="button" class="door-card reveal" data-code="MNW" data-name="Natural Wood" data-tint="#af9f89" aria-pressed="false" aria-label="Preview Natural Wood (MNW)"><img src="assets/rta-doors/MNW.webp" alt="Natural Wood (MNW) cabinet door" loading="lazy"><span class="door-cap"><strong>Natural Wood</strong><span>MNW</span></span></button>
-          <button type="button" class="door-card reveal" data-code="MSO" data-name="Smoked Oak" data-tint="#574d44" aria-pressed="false" aria-label="Preview Smoked Oak (MSO)"><img src="assets/rta-doors/MSO.webp" alt="Smoked Oak (MSO) cabinet door" loading="lazy"><span class="door-cap"><strong>Smoked Oak</strong><span>MSO</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PGB" data-name="Glossy Beige" data-tint="#e4ddd6" aria-pressed="false" aria-label="Preview Glossy Beige (PGB)"><img src="assets/rta-doors/PGB.webp" alt="Glossy Beige (PGB) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy Beige</strong><span>PGB</span></span></button>
-          <button type="button" class="door-card reveal" data-code="PMC" data-name="Matt Creamy" data-tint="#f4ebe2" aria-pressed="false" aria-label="Preview Matt Creamy (PMC)"><img src="assets/rta-doors/PMC.webp" alt="Matt Creamy (PMC) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Creamy</strong><span>PMC</span></span></button>
-          <button type="button" class="door-card reveal" data-code="LTW" data-name="Light Tennessee Walnut" data-tint="#8f7059" aria-pressed="false" aria-label="Preview Light Tennessee Walnut (LTW)"><img src="assets/rta-doors/LTW.webp" alt="Light Tennessee Walnut (LTW) cabinet door" loading="lazy"><span class="door-cap"><strong>Light Tennessee Walnut</strong><span>LTW</span></span></button>
-          <button type="button" class="door-card reveal" data-code="WCE" data-name="White Cape Elm" data-tint="#d7cebd" aria-pressed="false" aria-label="Preview White Cape Elm (WCE)"><img src="assets/rta-doors/WCE.webp" alt="White Cape Elm (WCE) cabinet door" loading="lazy"><span class="door-cap"><strong>White Cape Elm</strong><span>WCE</span></span></button>
-          <button type="button" class="door-card reveal" data-code="VO" data-name="Vicenza Oak" data-tint="#d2ba9a" aria-pressed="false" aria-label="Preview Vicenza Oak (VO)"><img src="assets/rta-doors/VO.webp" alt="Vicenza Oak (VO) cabinet door" loading="lazy"><span class="door-cap"><strong>Vicenza Oak</strong><span>VO</span></span></button>
-          <button type="button" class="door-card reveal" data-code="GVO" data-name="Grey Vicenza Oak" data-tint="#9d9285" aria-pressed="false" aria-label="Preview Grey Vicenza Oak (GVO)"><img src="assets/rta-doors/GVO.webp" alt="Grey Vicenza Oak (GVO) cabinet door" loading="lazy"><span class="door-cap"><strong>Grey Vicenza Oak</strong><span>GVO</span></span></button>
-          <button type="button" class="door-card reveal" data-code="NCW" data-name="Natural Carini Walnut" data-tint="#8a7663" aria-pressed="false" aria-label="Preview Natural Carini Walnut (NCW)"><img src="assets/rta-doors/NCW.webp" alt="Natural Carini Walnut (NCW) cabinet door" loading="lazy"><span class="door-cap"><strong>Natural Carini Walnut</strong><span>NCW</span></span></button>
         </div>
       </div>
     </section>
@@ -560,6 +549,39 @@
         <div>
           <p>A handleless channel profile that keeps cabinet fronts clean and uninterrupted — modern lines, nothing sticking out. Ask us about adding the GOLA line to your kitchen plan.</p>
           <div class="actions"><a class="btn magnetic" href="mailto:info@renofy.ca?subject=GOLA%20Handleless%20Kitchen">Ask for details <span class="arrow">→</span></a></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="door-preview reveal">
+          <div class="door-scene" role="img" aria-label="Kitchen preview — same kitchen rendered in the selected GOLA handleless colour">
+            <img class="scene-img on" id="golaImgA" src="assets/rta-gola/PMB.webp" alt="">
+            <img class="scene-img" id="golaImgB" src="assets/rta-gola/PMB.webp" alt="">
+          </div>
+          <div class="door-selected">
+            <img id="golaSelectedImg" src="assets/rta-doors/PMB.webp" alt="Matt Black (PMB) cabinet door">
+            <div class="door-selected-name"><strong id="golaSelectedName">Matt Black</strong><span id="golaSelectedCode">PMB</span></div>
+            <p class="door-note">Tap a colour below — same kitchen, rendered handleless. Preview is approximate — see door sample for exact colour.</p>
+          </div>
+        </div>
+        <div class="door-grid">
+          <button type="button" class="door-card gola-card reveal" data-code="PMA" data-name="Matt Ash" aria-pressed="false" aria-label="Preview GOLA handleless in Matt Ash (PMA)"><img src="assets/rta-doors/PMA.webp" alt="Matt Ash (PMA) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Ash</strong><span>PMA</span></span></button>
+          <button type="button" class="door-card gola-card reveal selected" data-code="PMB" data-name="Matt Black" aria-pressed="true" aria-label="Preview GOLA handleless in Matt Black (PMB)"><img src="assets/rta-doors/PMB.webp" alt="Matt Black (PMB) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Black</strong><span>PMB</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PMG" data-name="Matt Gray" aria-pressed="false" aria-label="Preview GOLA handleless in Matt Gray (PMG)"><img src="assets/rta-doors/PMG.webp" alt="Matt Gray (PMG) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Gray</strong><span>PMG</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PMW" data-name="Matt White" aria-pressed="false" aria-label="Preview GOLA handleless in Matt White (PMW)"><img src="assets/rta-doors/PMW.webp" alt="Matt White (PMW) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt White</strong><span>PMW</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PGW" data-name="Glossy White" aria-pressed="false" aria-label="Preview GOLA handleless in Glossy White (PGW)"><img src="assets/rta-doors/PGW.webp" alt="Glossy White (PGW) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy White</strong><span>PGW</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PGA" data-name="Glossy Ash" aria-pressed="false" aria-label="Preview GOLA handleless in Glossy Ash (PGA)"><img src="assets/rta-doors/PGA.webp" alt="Glossy Ash (PGA) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy Ash</strong><span>PGA</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PGG" data-name="Glossy Gray" aria-pressed="false" aria-label="Preview GOLA handleless in Glossy Gray (PGG)"><img src="assets/rta-doors/PGG.webp" alt="Glossy Gray (PGG) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy Gray</strong><span>PGG</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="MPW" data-name="Pure White" aria-pressed="false" aria-label="Preview GOLA handleless in Pure White (MPW)"><img src="assets/rta-doors/MPW.webp" alt="Pure White (MPW) cabinet door" loading="lazy"><span class="door-cap"><strong>Pure White</strong><span>MPW</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="MNW" data-name="Natural Wood" aria-pressed="false" aria-label="Preview GOLA handleless in Natural Wood (MNW)"><img src="assets/rta-doors/MNW.webp" alt="Natural Wood (MNW) cabinet door" loading="lazy"><span class="door-cap"><strong>Natural Wood</strong><span>MNW</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="MSO" data-name="Smoked Oak" aria-pressed="false" aria-label="Preview GOLA handleless in Smoked Oak (MSO)"><img src="assets/rta-doors/MSO.webp" alt="Smoked Oak (MSO) cabinet door" loading="lazy"><span class="door-cap"><strong>Smoked Oak</strong><span>MSO</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PGB" data-name="Glossy Beige" aria-pressed="false" aria-label="Preview GOLA handleless in Glossy Beige (PGB)"><img src="assets/rta-doors/PGB.webp" alt="Glossy Beige (PGB) cabinet door" loading="lazy"><span class="door-cap"><strong>Glossy Beige</strong><span>PGB</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="PMC" data-name="Matt Creamy" aria-pressed="false" aria-label="Preview GOLA handleless in Matt Creamy (PMC)"><img src="assets/rta-doors/PMC.webp" alt="Matt Creamy (PMC) cabinet door" loading="lazy"><span class="door-cap"><strong>Matt Creamy</strong><span>PMC</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="LTW" data-name="Light Tennessee Walnut" aria-pressed="false" aria-label="Preview GOLA handleless in Light Tennessee Walnut (LTW)"><img src="assets/rta-doors/LTW.webp" alt="Light Tennessee Walnut (LTW) cabinet door" loading="lazy"><span class="door-cap"><strong>Light Tennessee Walnut</strong><span>LTW</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="WCE" data-name="White Cape Elm" aria-pressed="false" aria-label="Preview GOLA handleless in White Cape Elm (WCE)"><img src="assets/rta-doors/WCE.webp" alt="White Cape Elm (WCE) cabinet door" loading="lazy"><span class="door-cap"><strong>White Cape Elm</strong><span>WCE</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="VO" data-name="Vicenza Oak" aria-pressed="false" aria-label="Preview GOLA handleless in Vicenza Oak (VO)"><img src="assets/rta-doors/VO.webp" alt="Vicenza Oak (VO) cabinet door" loading="lazy"><span class="door-cap"><strong>Vicenza Oak</strong><span>VO</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="GVO" data-name="Grey Vicenza Oak" aria-pressed="false" aria-label="Preview GOLA handleless in Grey Vicenza Oak (GVO)"><img src="assets/rta-doors/GVO.webp" alt="Grey Vicenza Oak (GVO) cabinet door" loading="lazy"><span class="door-cap"><strong>Grey Vicenza Oak</strong><span>GVO</span></span></button>
+          <button type="button" class="door-card gola-card reveal" data-code="NCW" data-name="Natural Carini Walnut" aria-pressed="false" aria-label="Preview GOLA handleless in Natural Carini Walnut (NCW)"><img src="assets/rta-doors/NCW.webp" alt="Natural Carini Walnut (NCW) cabinet door" loading="lazy"><span class="door-cap"><strong>Natural Carini Walnut</strong><span>NCW</span></span></button>
         </div>
       </div>
     </section>
@@ -622,12 +644,22 @@
 <script src="assets/js/layout.js?v=5"></script>
 <script src="assets/js/main.js?v=17"></script>
 
-<script type="module" src="assets/js/rta-visualizer.js?v=1"></script>
 <script>
 /* Door visualizer: tap a door colour, kitchen preview tints to match */
 (function(){
   var preview=document.getElementById('doorPreview');
   if(!preview) return;
+
+  var sceneFront={};
+  function swapScene(aId,bId,src){
+    var a=document.getElementById(aId),b=document.getElementById(bId);
+    if(!a||!b) return;
+    var show=a.classList.contains('on')?b:a, hide=show===a?b:a;
+    var pre=new Image();
+    pre.onload=function(){show.src=src;show.classList.add('on');hide.classList.remove('on')};
+    pre.src=src;
+  }
+  window.swapScene=swapScene;
   var img=document.getElementById('doorSelectedImg'),
       name=document.getElementById('doorSelectedName'),
       code=document.getElementById('doorSelectedCode'),
@@ -636,11 +668,27 @@
     card.addEventListener('click',function(){
       cards.forEach(function(c){c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
       card.classList.add('selected');card.setAttribute('aria-pressed','true');
-      if(window.setDoorFinish)window.setDoorFinish(card.getAttribute('data-code'));
+      swapScene('sceneImgA','sceneImgB','assets/rta-renders/'+card.getAttribute('data-code')+'.webp');
       img.src='assets/rta-doors/'+card.getAttribute('data-code')+'.webp';
       img.alt=card.getAttribute('data-name')+' ('+card.getAttribute('data-code')+') cabinet door';
       name.textContent=card.getAttribute('data-name');
       code.textContent=card.getAttribute('data-code');
+    });
+  });
+
+  var gImg=document.getElementById('golaSelectedImg'),
+      gName=document.getElementById('golaSelectedName'),
+      gCode=document.getElementById('golaSelectedCode'),
+      gCards=document.querySelectorAll('.gola-card');
+  gCards.forEach(function(card){
+    card.addEventListener('click',function(){
+      gCards.forEach(function(c){c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
+      card.classList.add('selected');card.setAttribute('aria-pressed','true');
+      swapScene('golaImgA','golaImgB','assets/rta-gola/'+card.getAttribute('data-code')+'.webp');
+      gImg.src='assets/rta-doors/'+card.getAttribute('data-code')+'.webp';
+      gImg.alt=card.getAttribute('data-name')+' ('+card.getAttribute('data-code')+') cabinet door';
+      gName.textContent=card.getAttribute('data-name');
+      gCode.textContent=card.getAttribute('data-code');
     });
   });
 })();
