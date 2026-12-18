@@ -795,3 +795,25 @@ body .cat-page .tool,body .cat-page .menu-btn{
   }
   #site-header{background:rgba(10,10,12,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* ---------- hero background: walkthrough ARRIVE exterior (Dec 18) ----------
+   Same golden-hour stone/timber/glass house as the walkthrough section.
+   Text/buttons/pills unchanged; scrim strengthened for the brighter image. */
+.hero-bg{
+  background:
+    radial-gradient(38% 42% at 12% 16%,rgba(0,229,204,.12),transparent 70%),
+    radial-gradient(34% 40% at 88% 84%,rgba(232,147,60,.14),transparent 70%),
+    image-set(url('../hero-arrive.webp') type('image/webp'),url('../hero-arrive.jpg') type('image/jpeg')) center 58%/cover no-repeat;
+}
+.hero::after{background:
+  linear-gradient(90deg,rgba(6,6,7,.74) 0%,rgba(6,6,7,.52) 42%,rgba(6,6,7,.20) 72%,rgba(6,6,7,.34) 100%),
+  linear-gradient(180deg,rgba(6,6,7,.62) 0%,rgba(6,6,7,.18) 38%,rgba(6,6,7,.90) 100%)}
+.hero h1,.hero .script{text-shadow:0 4px 34px rgba(0,0,0,.75)}
+.hero-sub{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+@media(max-width:760px){
+  .hero-bg{background:
+    radial-gradient(60% 40% at 50% 8%,rgba(0,229,204,.10),transparent 70%),
+    image-set(url('../hero-arrive-mobile.webp') type('image/webp'),url('../hero-arrive.jpg') type('image/jpeg')) center 42%/cover no-repeat}
+  .hero::after{background:
+    linear-gradient(180deg,rgba(6,6,7,.66) 0%,rgba(6,6,7,.42) 42%,rgba(6,6,7,.92) 100%)}
+}
