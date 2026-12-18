@@ -817,3 +817,8 @@ body .cat-page .tool,body .cat-page .menu-btn{
   .hero::after{background:
     linear-gradient(180deg,rgba(6,6,7,.66) 0%,rgba(6,6,7,.42) 42%,rgba(6,6,7,.92) 100%)}
 }
+
+/* floating review stack: Google reviews link */
+#live-ticker .lt-link{display:block;color:inherit}
+#live-ticker .lt-google{display:block;margin-top:.4rem;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+#live-ticker .lt-link:hover .lt-google{text-decoration:underline;text-underline-offset:3px}

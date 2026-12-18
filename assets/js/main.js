@@ -89,11 +89,16 @@
   if(ticker && !prefersReduced){
     /* Floating review stack: Priya (existing) + Renofy's 3 real Google
        reviews (all 5-star, 5.0 average), summarized faithfully. */
+    var gReviews = 'https://www.google.com/maps/search/?api=1&query=Renofy+50+Bowes+Rd+Concord+ON';
+    function gCard(text){
+      return '<a class="lt-link" href="' + gReviews + '" target="_blank" rel="noopener">' + text +
+        '<span class="lt-google">See reviews on Google ↗</span></a>';
+    }
     var items = [
-      '<b>★★★★★</b> “Flawless kitchen, zero dust.” — Priya, Vaughan',
-      '<b>★★★★★</b> Main floor transformation — professional, communicative and organized; everything explained clearly. — Abhinay Kolli · Google review',
-      '<b>★★★★★</b> “Definitely recommended for your upgrades, Mine turned out just as expected.” Hardwood floors + staircase with custom iron railings. — rangineni manasa · Google review',
-      '<b>★★★★★</b> Salon cabinets — vision understood, attention to detail and craftsmanship, reasonable pricing, delivered on time. — Ruchi Bibra · Google review'
+      gCard('<b>★★★★★</b> “Flawless kitchen, zero dust.” — Priya, Vaughan'),
+      gCard('<b>★★★★★</b> Main floor transformation — professional, communicative and organized; everything explained clearly. — Abhinay Kolli · Google review'),
+      gCard('<b>★★★★★</b> “Definitely recommended for your upgrades, Mine turned out just as expected.” Hardwood floors + staircase with custom iron railings. — rangineni manasa · Google review'),
+      gCard('<b>★★★★★</b> Salon cabinets — vision understood, attention to detail and craftsmanship, reasonable pricing, delivered on time. — Ruchi Bibra · Google review')
     ];
     var msg = ticker.querySelector('p');
     var i = 0, shown = 0, timer = null;
