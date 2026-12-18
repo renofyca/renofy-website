@@ -468,5 +468,8 @@
     window.addEventListener('resize', function(){ move(active(), true); });
     requestAnimationFrame(function(){ move(active(), true); });
     window.addEventListener('load', function(){ move(active(), true); });
+    /* font swap changes item widths — re-align the pill exactly */
+    if(document.fonts && document.fonts.ready)
+      document.fonts.ready.then(function(){ move(active(), true); });
   });
 })();

@@ -1102,22 +1102,30 @@ body[data-page="contact"] #zoho-booking-widget{
   background:rgba(0,0,0,.25);border:1px solid var(--flat-edge);
 }
 
-/* estimator controls: flat inside the crystal panel.
-   Selected stays solid teal via the sliding pill (untouched). */
+/* estimator controls: no tray/container behind them (Varun) —
+   pills sit directly on the panel, flat outline only.
+   Selected stays solid teal via the sliding pill. Removing the
+   tray padding/border also makes the pill align exactly. */
 body[data-page="estimate"] .seg{
-  background:rgba(0,0,0,.22);
-  border:1px solid var(--flat-edge);
+  background:transparent;
+  border:none;
   box-shadow:none;
+  padding:0;
 }
 body[data-page="estimate"] .seg button{
-  background:transparent;border:none;box-shadow:none;color:var(--muted);
+  background:transparent;border:1px solid var(--flat-edge);
+  box-shadow:none;color:var(--muted);
 }
-body[data-page="estimate"] .seg button:hover{color:var(--text)}
-/* slider: simple groove, copper thumb */
+body[data-page="estimate"] .seg button:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+body[data-page="estimate"] .seg button.on,
+body[data-page="estimate"] .seg button.pill-on{border-color:transparent}
+/* slider: track + copper thumb only, no pill container behind it
+   (the generic .field input pill styling must not apply here) */
 body[data-page="estimate"] input[type=range]{
   -webkit-appearance:none;appearance:none;
   height:6px;border-radius:99px;
-  background:rgba(255,255,255,.14);
+  background:rgba(255,255,255,.16);
+  border:none;box-shadow:none;padding:0;
   outline:none;cursor:pointer;
 }
 body[data-page="estimate"] input[type=range]::-webkit-slider-thumb{
