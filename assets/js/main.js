@@ -262,7 +262,7 @@
   }
 })();
 
-/* ---------- construction cursor: tape measure ----------
+/* ---------- construction cursor: builder's pencil ----------
    Desktop fine-pointer only; disabled for touch + reduced motion.
    Native cursor is never hidden. To turn it off permanently:
    localStorage.setItem('renofy-cursor','off') — or just ask Muse. */
@@ -273,29 +273,34 @@
 
   var cur=document.createElement('div');
   cur.id='reno-cursor'; cur.setAttribute('aria-hidden','true');
-  cur.innerHTML='<span class="rc-ring"></span><span class="rc-tape"></span><span class="rc-case"></span><span class="rc-label"></span>';
+  cur.innerHTML='<span class="rc-halo"></span><span class="rc-pencil"></span><span class="rc-label"></span>';
   document.body.appendChild(cur);
   var label=cur.querySelector('.rc-label');
 
-  var tx=-100,ty=-100,x=-100,y=-100,shown=false,raf=null;
-  var lastTickX=0,lastTickY=0,lastTickT=0,ticks=[];
-
-  function spawnTick(px,py,angle){
-    var t=document.createElement('div'); t.className='rc-tick';
-    t.style.transform='translate('+(px-7)+'px,'+py+'px) rotate('+angle+'deg)';
-    document.body.appendChild(t); ticks.push(t);
-    if(ticks.length>14){ var old=ticks.shift(); if(old.parentNode) old.parentNode.removeChild(old); }
-    var start=performance.now();
-    (function fade(now){
-      var k=(now-start)/650;
-      if(k>=1){ if(t.parentNode) t.parentNode.removeChild(t); return; }
-      t.style.opacity=String(0.85*(1-k));
-      requestAnimationFrame(fade);
-    })(start);
+  /* faint pencil-line trail on a capped canvas */
+  var cv=document.createElement('canvas'); cv.id='reno-trail';
+  cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');
+  function sizeCanvas(){ cv.width=window.innerWidth; cv.height=window.innerHeight; }
+  sizeCanvas(); window.addEventListener('resize',sizeCanvas);
+  var pts=[], trailRaf=null;
+  function drawTrail(now){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts=pts.filter(function(p){ return now-p.t<900; });
+    ctx.lineWidth=1.6; ctx.lineCap='round'; ctx.lineJoin='round';
+    for(var i=1;i<pts.length;i++){
+      var a=pts[i-1], b=pts[i], age=(now-b.t)/900;
+      ctx.strokeStyle='rgba(190,200,205,'+(0.38*(1-age)).toFixed(3)+')';
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
+    trailRaf=pts.length?requestAnimationFrame(drawTrail):null;
+    if(!pts.length) ctx.clearRect(0,0,cv.width,cv.height);
   }
 
+  var tx=-100,ty=-100,x=-100,y=-100,shown=false,raf=null;
   function loop(){
-    x+=(tx-x)*0.22; y+=(ty-y)*0.22;
+    x+=(tx-x)*0.3; y+=(ty-y)*0.3;
     cur.style.transform='translate('+(x-22)+'px,'+(y-22)+'px)';
     if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4){ raf=requestAnimationFrame(loop); }
     else{ raf=null; }
@@ -304,12 +309,13 @@
 
   document.addEventListener('mousemove',function(e){
     tx=e.clientX; ty=e.clientY;
-    if(!shown){ shown=true; x=tx; y=ty; cur.style.opacity='1'; }
+    if(!shown){ shown=true; x=tx; y=ty; cur.style.opacity='1'; pts=[]; }
     kick();
-    var now=performance.now(), dx=tx-lastTickX, dy=ty-lastTickY;
-    if(now-lastTickT>90 && (dx*dx+dy*dy)>900){
-      spawnTick(tx,ty,Math.atan2(dy,dx)*180/Math.PI);
-      lastTickX=tx; lastTickY=ty; lastTickT=now;
+    var last=pts[pts.length-1];
+    if(!last || Math.abs(tx-last.x)+Math.abs(ty-last.y)>3){
+      pts.push({x:tx,y:ty,t:performance.now()});
+      if(pts.length>90) pts.shift();
+      if(!trailRaf) trailRaf=requestAnimationFrame(drawTrail);
     }
     var t=e.target;
     var field=t.closest&&t.closest('input,textarea,select,[contenteditable]');
@@ -322,7 +328,7 @@
   },{passive:true});
   document.addEventListener('mousedown',function(){cur.classList.add('down');});
   document.addEventListener('mouseup',function(){cur.classList.remove('down');});
-  document.addEventListener('mouseleave',function(){cur.style.opacity='0';shown=false;});
+  document.addEventListener('mouseleave',function(){cur.style.opacity='0';shown=false;pts=[];});
 })();
 
 /* ---------- sliding selection pill (OPPEIN calculator style) ----------
