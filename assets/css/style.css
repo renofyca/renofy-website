@@ -992,12 +992,22 @@ body .cat-page .tool,body .cat-page .menu-btn{
 .filters button.on{background:transparent;border-color:transparent}
 .filters button:hover{transform:none;background:transparent}
 .seg button.on{background:transparent;box-shadow:none}
+/* contrast: dark text ONLY while the teal pill is under the item.
+   When the pill slides away, the active/selected item returns to
+   light text immediately — never dark-on-dark mid-slide. */
+.nav-links a.active:not(.pill-on),
+.filters button.on:not(.pill-on),
+.seg button.on:not(.pill-on){color:var(--text);font-weight:700}
+.seg button.on:not(.pill-on) small{color:var(--faint)}
+.nav-links a,.filters button,.seg button{transition:color .12s ease,background .2s,transform .15s}
 @media(max-width:820px){
   /* mobile menu: no sliding pill, active item keeps its solid pill */
   .nav-links .slide-pill{display:none}
   .nav-links a.active{background:var(--teal);color:#04211d}
   .nav-links a.pill-on{color:var(--muted)!important;font-weight:500}
   .nav-links a.active.pill-on{color:#04211d!important;font-weight:700}
+  /* mobile active keeps its solid teal fill, so dark text stays */
+  .nav-links a.active:not(.pill-on){color:#04211d}
 }
 @media (prefers-reduced-motion:reduce){
   .slide-pill{transition:none}
