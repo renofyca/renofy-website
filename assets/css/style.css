@@ -51,10 +51,10 @@ section{scroll-margin-top:calc(var(--header-h) + 12px)}
 
 /* ---------- typography ---------- */
 .display{font-family:var(--font-display);font-weight:600;letter-spacing:0;line-height:1.12}
-.grad-silver{background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.grad-teal{background:linear-gradient(100deg,#7ff5e6,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.grad-copper{background:linear-gradient(100deg,#ffcf8f,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent}
-.script{font-family:var(--font-script);font-weight:400;text-transform:none;letter-spacing:0;display:inline-block;line-height:1.35;padding:.08em .12em .62em;background:linear-gradient(100deg,#8a5f2b 0%,#c98f3e 30%,#ffe9b8 50%,#c98f3e 70%,#8a5f2b 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:script-shine 5s ease-in-out infinite alternate}@keyframes script-shine{from{background-position:0% center}to{background-position:100% center}}@media (prefers-reduced-motion:reduce){.script{animation:none}}
+.grad-silver{background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.grad-teal{background:linear-gradient(100deg,#7ff5e6,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.grad-copper{background:linear-gradient(100deg,#ffcf8f,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.script{font-family:var(--font-script);font-weight:400;text-transform:none;letter-spacing:0;display:inline-block;line-height:1.35;padding:.08em .12em .62em;background:linear-gradient(100deg,#8a5f2b 0%,#c98f3e 30%,#ffe9b8 50%,#c98f3e 70%,#8a5f2b 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;animation:script-shine 5s ease-in-out infinite alternate}@keyframes script-shine{from{background-position:0% center}to{background-position:100% center}}@media (prefers-reduced-motion:reduce){.script{animation:none}}
 .kicker{
   display:inline-flex;align-items:center;gap:.6rem;
   font-family:var(--font-body);font-size:.78rem;font-weight:600;
@@ -284,7 +284,7 @@ section{scroll-margin-top:calc(var(--header-h) + 12px)}
 .counters{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
 .counter{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1rem;text-align:center;position:relative;overflow:hidden}
 .counter::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:var(--grad-brand)}
-.counter .num{font-family:var(--font-display);font-size:2.6rem;font-weight:700;background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.counter .num{font-family:var(--font-display);font-size:2.6rem;font-weight:700;background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .counter .lbl{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
 
 /* ---------- reviews ---------- */
@@ -894,7 +894,8 @@ body .cat-page .tool,body .cat-page .menu-btn{
 .hero::after{background:
   linear-gradient(90deg,rgba(6,6,7,.74) 0%,rgba(6,6,7,.52) 42%,rgba(6,6,7,.20) 72%,rgba(6,6,7,.34) 100%),
   linear-gradient(180deg,rgba(6,6,7,.62) 0%,rgba(6,6,7,.18) 38%,rgba(6,6,7,.90) 100%)}
-.hero h1,.hero .script{text-shadow:0 4px 34px rgba(0,0,0,.75)}
+.hero h1,.hero .script{text-shadow:none}
+.hero h1 .row>span,.hero .script{filter:drop-shadow(0 4px 16px rgba(0,0,0,.55))}
 .hero-sub{text-shadow:0 2px 18px rgba(0,0,0,.85)}
 @media(max-width:760px){
   .hero-bg{background:
@@ -909,55 +910,33 @@ body .cat-page .tool,body .cat-page .menu-btn{
 #live-ticker .lt-google{display:block;margin-top:.4rem;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
 #live-ticker .lt-link:hover .lt-google{text-decoration:underline;text-underline-offset:3px}
 
-/* ---------- construction cursor: builder's pencil (Dec 18, final) ----------
-   A flat carpenter's pencil, tip at the pointer, drawing a faint
-   pencil line that fades like a mark on timber. No crosshair, no
-   tape measure, no target. Native cursor stays visible.
+/* ---------- blueprint spotlight cursor (Dec 18, Varun's pick) ----------
+   A soft lamp-light follows the pointer; inside the light a faint
+   teal blueprint grid is revealed, fading at the edge — like
+   inspecting a drawing. Grid is viewport-anchored via
+   background-position offset in JS. Native cursor stays visible.
    Desktop fine-pointer only; off for touch + reduced motion. */
-#reno-cursor{
-  position:fixed;left:0;top:0;width:44px;height:44px;z-index:9999;
-  pointer-events:none;opacity:0;will-change:transform;
-  transition:opacity .25s ease;
+#reno-spot{
+  position:fixed;left:0;top:0;width:360px;height:360px;border-radius:50%;
+  pointer-events:none;z-index:9998;opacity:0;will-change:transform;
+  transition:opacity .3s ease;
+  background-image:
+    radial-gradient(circle,rgba(190,255,246,.20) 0%,rgba(0,229,204,.10) 42%,rgba(0,229,204,0) 68%),
+    linear-gradient(rgba(0,229,204,.34) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,204,.34) 1px,transparent 1px);
+  background-size:100% 100%,22px 22px,22px 22px;
+  -webkit-mask-image:radial-gradient(circle,#000 0%,#000 52%,transparent 72%);
+          mask-image:radial-gradient(circle,#000 0%,#000 52%,transparent 72%);
 }
-#reno-cursor .rc-pencil{
-  position:absolute;left:22px;top:22px;width:38px;height:10px;
-  transform-origin:0 50%;
-  transform:translateY(-50%) rotate(-38deg);
-  /* graphite point, wood cone, copper body, teal band */
-  background:linear-gradient(90deg,
-    #2b2f36 0 4px,
-    #e8c9a0 4px 12px,
-    #e8933c 12px 31px,
-    #00e5cc 31px 34px,
-    #c96f22 34px 38px);
-  clip-path:polygon(0 50%,12px 0,100% 0,100% 100%,12px 100%);
-  filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));
-  transition:transform .25s cubic-bezier(.2,.8,.25,1);
+#reno-spot::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,205,150,.30) 0%,rgba(232,147,60,.12) 45%,transparent 68%);
+  opacity:0;transition:opacity .25s ease;
 }
-/* soft bubble halo so it sits in the bubble theme */
-#reno-cursor .rc-halo{
-  position:absolute;inset:6px;border-radius:50%;
-  border:1.5px solid rgba(0,229,204,.35);
-  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);
-  transition:transform .25s cubic-bezier(.2,.8,.25,1),border-color .25s ease;
-}
-#reno-cursor .rc-label{
-  position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%) scale(.85);
-  font-size:.58rem;font-weight:700;letter-spacing:.22em;white-space:nowrap;
-  color:#04211d;background:var(--teal);padding:.22rem .55rem;border-radius:999px;
-  opacity:0;transition:opacity .2s ease,transform .2s ease;
-}
-/* over links/buttons: pencil lifts and tilts, ready to mark */
-#reno-cursor.lock .rc-pencil{transform:translateY(-62%) rotate(-50deg) scale(1.08)}
-#reno-cursor.lock .rc-halo{transform:scale(1.3);border-color:rgba(232,147,60,.65)}
-/* walkthrough: scroll hint */
-#reno-cursor.walk .rc-halo{transform:scale(1.15);border-color:rgba(255,255,255,.7)}
-#reno-cursor.walk .rc-label{opacity:1;transform:translateX(-50%) scale(1);background:#fff;color:#14100a}
-/* pressed: pencil presses down to the line */
-#reno-cursor.down .rc-pencil{transform:translateY(-50%) rotate(-30deg) scale(.94)}
-#reno-trail{position:fixed;inset:0;z-index:9998;pointer-events:none}
-@media (hover:none),(pointer:coarse){#reno-cursor,#reno-trail{display:none!important}}
-@media (prefers-reduced-motion:reduce){#reno-cursor,#reno-trail{display:none!important}}
+/* over links/buttons: light warms and tightens slightly */
+#reno-spot.lock::after{opacity:1}
+@media (hover:none),(pointer:coarse){#reno-spot{display:none!important}}
+@media (prefers-reduced-motion:reduce){#reno-spot{display:none!important}}
 
 /* ---------- review stack: compact, never crowds the walkthrough ---------- */
 #live-ticker{

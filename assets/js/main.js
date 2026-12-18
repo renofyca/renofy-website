@@ -262,7 +262,8 @@
   }
 })();
 
-/* ---------- construction cursor: builder's pencil ----------
+/* ---------- blueprint spotlight cursor ----------
+   Soft light + revealed blueprint grid follows the pointer.
    Desktop fine-pointer only; disabled for touch + reduced motion.
    Native cursor is never hidden. To turn it off permanently:
    localStorage.setItem('renofy-cursor','off') — or just ask Muse. */
@@ -271,64 +272,34 @@
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try{ if(localStorage.getItem('renofy-cursor')==='off') return; }catch(e){}
 
-  var cur=document.createElement('div');
-  cur.id='reno-cursor'; cur.setAttribute('aria-hidden','true');
-  cur.innerHTML='<span class="rc-halo"></span><span class="rc-pencil"></span><span class="rc-label"></span>';
-  document.body.appendChild(cur);
-  var label=cur.querySelector('.rc-label');
+  var spot=document.createElement('div');
+  spot.id='reno-spot'; spot.setAttribute('aria-hidden','true');
+  document.body.appendChild(spot);
 
-  /* faint pencil-line trail on a capped canvas */
-  var cv=document.createElement('canvas'); cv.id='reno-trail';
-  cv.setAttribute('aria-hidden','true');
-  document.body.appendChild(cv);
-  var ctx=cv.getContext('2d');
-  function sizeCanvas(){ cv.width=window.innerWidth; cv.height=window.innerHeight; }
-  sizeCanvas(); window.addEventListener('resize',sizeCanvas);
-  var pts=[], trailRaf=null;
-  function drawTrail(now){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    pts=pts.filter(function(p){ return now-p.t<900; });
-    ctx.lineWidth=1.6; ctx.lineCap='round'; ctx.lineJoin='round';
-    for(var i=1;i<pts.length;i++){
-      var a=pts[i-1], b=pts[i], age=(now-b.t)/900;
-      ctx.strokeStyle='rgba(190,200,205,'+(0.38*(1-age)).toFixed(3)+')';
-      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-    }
-    trailRaf=pts.length?requestAnimationFrame(drawTrail):null;
-    if(!pts.length) ctx.clearRect(0,0,cv.width,cv.height);
-  }
-
-  var tx=-100,ty=-100,x=-100,y=-100,shown=false,raf=null;
+  var R=180, tx=-400,ty=-400,x=-400,y=-400,shown=false,raf=null,scale=1,tScale=1;
   function loop(){
-    x+=(tx-x)*0.3; y+=(ty-y)*0.3;
-    cur.style.transform='translate('+(x-22)+'px,'+(y-22)+'px)';
-    if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4){ raf=requestAnimationFrame(loop); }
-    else{ raf=null; }
+    x+=(tx-x)*0.16; y+=(ty-y)*0.16; scale+=(tScale-scale)*0.14;
+    spot.style.transform='translate('+(x-R)+'px,'+(y-R)+'px) scale('+scale.toFixed(3)+')';
+    /* anchor grid to viewport so lines stay put as light moves */
+    spot.style.backgroundPosition='0 0,'+(-(x-R))+'px '+(-(y-R))+'px,'+(-(x-R))+'px '+(-(y-R))+'px';
+    if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4||Math.abs(tScale-scale)>0.004){
+      raf=requestAnimationFrame(loop);
+    } else { raf=null; }
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
 
   document.addEventListener('mousemove',function(e){
     tx=e.clientX; ty=e.clientY;
-    if(!shown){ shown=true; x=tx; y=ty; cur.style.opacity='1'; pts=[]; }
-    kick();
-    var last=pts[pts.length-1];
-    if(!last || Math.abs(tx-last.x)+Math.abs(ty-last.y)>3){
-      pts.push({x:tx,y:ty,t:performance.now()});
-      if(pts.length>90) pts.shift();
-      if(!trailRaf) trailRaf=requestAnimationFrame(drawTrail);
-    }
+    if(!shown){ shown=true; x=tx; y=ty; }
     var t=e.target;
     var field=t.closest&&t.closest('input,textarea,select,[contenteditable]');
-    cur.style.opacity=field?'0':'1';
-    var walk=t.closest&&t.closest('.walk-wrap');
+    spot.style.opacity=field?'0':'1';
     var hit=t.closest&&t.closest('a,button,[role="button"],.card,.proj,.faq-q,.quiz-opt,.filters button,.chip');
-    cur.classList.toggle('walk',!!walk&&!hit);
-    cur.classList.toggle('lock',!!hit);
-    label.textContent=walk&&!hit?'SCROLL ↓':'';
+    spot.classList.toggle('lock',!!hit);
+    tScale=hit?0.82:1;
+    kick();
   },{passive:true});
-  document.addEventListener('mousedown',function(){cur.classList.add('down');});
-  document.addEventListener('mouseup',function(){cur.classList.remove('down');});
-  document.addEventListener('mouseleave',function(){cur.style.opacity='0';shown=false;pts=[];});
+  document.addEventListener('mouseleave',function(){spot.style.opacity='0';shown=false;});
 })();
 
 /* ---------- sliding selection pill (OPPEIN calculator style) ----------
