@@ -1,6 +1,6 @@
 /* ============================================================
    RENOFY — scroll walkthrough (replaces the old Step Inside tour)
-   Liquid glass (iOS 26 material) over the scroll-driven film, built on the
+   Bubble theme (Mii Boba language, Renofy colours) over the scroll-driven film, built on the
    site's existing glass tokens so it sits inside the homepage
    design system. Loaded only by index.html.
    ============================================================ */
@@ -16,20 +16,19 @@
 .walk-head .kicker::before{display:none}
 .walk-head h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:600;letter-spacing:0;margin-top:.5rem;text-shadow:0 4px 30px rgba(0,0,0,.8)}
 
-/* liquid glass step card (iOS 26 material: flat translucent tint,
-   bright top rim, dark bottom edge — no shine sweep) */
+/* bubble step card (Mii Boba theme language, Renofy colours:
+   big radius, soft vertical bubble gradient, small top
+   highlight, soft float shadow — no shine sweep) */
 .walk-card{
   position:absolute;left:4%;bottom:11%;width:min(430px,88vw);pointer-events:auto;
-  border-radius:28px;padding:1.7rem 1.8rem 1.5rem;
-  background:rgba(16,16,22,.5);
-  border:1px solid rgba(255,255,255,.28);
-  backdrop-filter:blur(20px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(1.06);
+  border-radius:36px;padding:1.7rem 1.8rem 1.5rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(0,0,0,.18)),rgba(17,17,24,.72);
+  border:1.5px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.5),
-    inset 1px 0 0 rgba(255,255,255,.13),
-    inset -1px 0 0 rgba(255,255,255,.13),
-    inset 0 -1px 0 rgba(0,0,0,.38),
-    0 24px 60px rgba(0,0,0,.46),0 2px 10px rgba(0,0,0,.28);
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -16px 28px rgba(0,0,0,.24),
+    0 24px 55px rgba(0,0,0,.48);
   overflow:hidden;
 }
 .walk-steps{position:relative}
@@ -46,13 +45,13 @@
   display:inline-flex;align-items:center;gap:.55rem;
   padding:.95rem 1.6rem;border-radius:999px;
   font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text);
-  background:rgba(16,16,22,.4);
-  border:1px solid rgba(255,255,255,.3);
-  backdrop-filter:blur(18px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.06);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.38),0 14px 36px rgba(0,0,0,.42);
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 55%,rgba(0,0,0,.14)),rgba(16,16,22,.5);
+  border:2px solid rgba(255,255,255,.42);
+  backdrop-filter:blur(18px) saturate(185%);-webkit-backdrop-filter:blur(18px) saturate(185%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 18px rgba(0,0,0,.24),0 14px 36px rgba(0,0,0,.44);
   transition:transform .3s var(--ease),border-color .3s;
 }
-.walk-cta:hover{transform:translateY(-3px);border-color:rgba(0,229,204,.5)}
+.walk-cta:hover{transform:scale(1.05) rotate(-1deg);border-color:rgba(0,229,204,.65)}
 @media (max-width:760px){.walk-cta{display:none}}
 
 /* bottom meta: hint · progress · counter */
@@ -67,7 +66,7 @@
 .walk-loading{
   position:absolute;top:calc(var(--header-h) + 110px);left:50%;transform:translateX(-50%);
   padding:.55rem 1.2rem;border-radius:999px;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
-  background:rgba(15,15,21,.5);border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.12)),rgba(16,16,22,.6);border:1.5px solid rgba(255,255,255,.3);
   backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
   opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;
