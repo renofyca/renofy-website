@@ -23,7 +23,7 @@
   document.getElementById('site-header').innerHTML =
     '<div class="container nav-inner">' +
       '<a class="brand" href="/" aria-label="Renofy home">' +
-        '<img src="assets/logo.png?v=6" alt="Renofy logo">' +
+        '<img src="/assets/logo.png?v=6" alt="Renofy logo">' +
         '<span class="wordmark grad-silver">RENOFY<small>Renovate · Redefine · Reimagine</small></span>' +
       '</a>' +
       '<ul class="nav-links" id="navLinks">' + links + '</ul>' +
@@ -37,7 +37,7 @@
     '<div class="container">' +
       '<div class="foot-grid">' +
         '<div class="foot-brand">' +
-          '<a class="brand" href="/"><img src="assets/logo.png?v=6" alt="Renofy logo">' +
+          '<a class="brand" href="/"><img src="/assets/logo.png?v=6" alt="Renofy logo">' +
           '<span class="wordmark grad-silver">RENOFY<small>Renovate · Redefine · Reimagine</small></span></a>' +
           '<p>Toronto\'s boldest renovation crew. We turn tired rooms into the reason you rush home — on time, on budget, and built to be stared at.</p>' +
           '<span class="script" style="font-size:1.6rem">Building Better Spaces</span>' +
@@ -51,12 +51,12 @@
           '<li><a href="/estimate">Instant Estimate</a></li>' +
         '</ul></div>' +
         '<div><h4>Services</h4><ul>' +
-          '<li><a href="/services#service-kitchen">Kitchen Remodeling</a></li>' +
-          '<li><a href="/services#service-bathroom">Bathroom Retreats</a></li>' +
-          '<li><a href="/services#service-basement">Basement Finishing</a></li>' +
-          '<li><a href="/services#service-flooring">Flooring</a></li>' +
-          '<li><a href="/services#service-painting">Painting</a></li>' +
-          '<li><a href="/services#service-stone">Quartz &amp; Quartzite</a></li>' +
+          '<li><a href="/services/kitchen">Kitchen Remodeling</a></li>' +
+          '<li><a href="/services/bathroom">Bathroom Retreats</a></li>' +
+          '<li><a href="/services/basement">Basement Finishing</a></li>' +
+          '<li><a href="/services/flooring">Flooring</a></li>' +
+          '<li><a href="/services/painting">Painting</a></li>' +
+          '<li><a href="/services/stone">Quartz &amp; Quartzite</a></li>' +
         '</ul></div>' +
         '<div><h4>Resources</h4><ul>' +
           '<li><a href="/faq">Renovation FAQs</a></li>' +
@@ -102,7 +102,7 @@
 /* ---------- live chat widget (every page) ---------- */
 (function () {
   var s = document.createElement('script');
-  s.src = 'assets/js/chat.js?v=2';
+  s.src = '/assets/js/chat.js?v=3';
   s.defer = true;
   document.body.appendChild(s);
 })();

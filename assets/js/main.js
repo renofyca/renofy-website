@@ -473,3 +473,17 @@
       document.fonts.ready.then(function(){ move(active(), true); });
   });
 })();
+
+/* Clean-path section links: if the section is on this page, smooth-scroll
+   and put the clean path in the URL instead of reloading (e.g. /house-tour) */
+(function(){
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href="/house-tour"]');
+    if(!a) return;
+    var el = document.getElementById('house-tour');
+    if(!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    if(history.pushState) history.pushState(null, '', '/house-tour');
+  });
+})();
