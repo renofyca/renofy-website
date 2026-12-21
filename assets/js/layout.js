@@ -5,7 +5,7 @@
   var page = document.body.getAttribute('data-page') || 'home';
 
   var NAV = [
-    ['home','Home','index.html'],
+    ['home','Home','/'],
     ['services','Services','services.html'],
     ['rta','RTA','rta-kitchens.html'],
     ['projects','Projects','projects.html'],

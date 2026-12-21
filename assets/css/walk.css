@@ -2,7 +2,7 @@
    RENOFY — scroll walkthrough (replaces the old Step Inside tour)
    Bubble theme (Mii Boba language, Renofy colours) over the scroll-driven film, built on the
    site's existing glass tokens so it sits inside the homepage
-   design system. Loaded only by index.html.
+   design system. Loaded only by the homepage.
    ============================================================ */
 .walk-wrap{position:relative;height:760svh;background:#060607}
 .walk-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
