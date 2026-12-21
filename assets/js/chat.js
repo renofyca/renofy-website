@@ -135,7 +135,7 @@
       msg: '<b>Basement finishing</b> \u2014 turn dead square footage into the best room in the house: lounge, gym, guest suite, or cinema. <a href="/services/basement">Explore basements \u2192</a> Tell me what you\u2019d use it for and I\u2019ll point you the right way.' },
     { re: /\b(price|pricing|cost|how much|charge|rates?|budget)\b/i, fn: pricingMsg },
     { re: /\b(warranty|guarantee)\b/i,
-      msg: 'Every Renofy project is backed by our <b>1-year craftsmanship warranty</b>, on top of a fixed quote agreed before we start. No surprise extras, ever.' },
+      msg: 'Every Renofy project is backed by our <b>2–5 year craftsmanship warranty</b>, on top of a fixed quote agreed before we start. No surprise extras, ever.' },
     { re: /\b(area|areas|location|where|serve|serving|city|cities|toronto|gta|etobicoke|scarborough|mississauga|vaughan|markham|hamilton|barrie|london|niagara)\b/i,
       msg: 'We serve <b>Toronto, the GTA &amp; beyond</b> \u2014 10 regions: Toronto, Durham, York, Peel, Halton, Hamilton area, Niagara, Waterloo Region, Simcoe County (Barrie) and Southwestern Ontario (London). <a href="/areas">See all service areas \u2192</a>' },
     { re: /\bservices?\b/i,
