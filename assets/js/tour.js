@@ -1,7 +1,7 @@
 /* RENOFY — "Step Inside" Apple-style pinned scroll tour.
    Builds 8 photorealistic scenes from data, drives crossfade +
    Ken Burns camera by scroll progress, with hotspot deep-links
-   to services.html anchors. */
+   to /services anchors. */
 (function(){
   'use strict';
   var stage = document.getElementById('tourStage');
@@ -42,7 +42,7 @@
       spots:[{x:50,y:56,label:'Quartz & Quartzite',blurb:'Book-matched slabs and waterfall edges.',anchor:'#service-stone'}] },
     { img:'assets/showcase-after.jpg', rail:'Reveal', kicker:'The reveal',
       title:'Every inch, reimagined.', copy:'That\u2019s the walkthrough. Now imagine it\u2019s your address on the mailbox.',
-      cta:{label:'Estimate my project', href:'estimate.html'}, spots:[] }
+      cta:{label:'Estimate my project', href:'/estimate'}, spots:[] }
   ];
 
   // build scenes
@@ -77,7 +77,7 @@
       b.setAttribute('aria-label', sp.label+' — view service details');
       b.innerHTML = '<span class="halo"></span><span class="core"></span>' +
         '<span class="tip"><b>'+sp.label+'</b><span>'+sp.blurb+'</span><em>View details →</em></span>';
-      b.addEventListener('click', function(){ window.location.href = 'services.html'+sp.anchor; });
+      b.addEventListener('click', function(){ window.location.href = '/services'+sp.anchor; });
       stage.appendChild(b); group.push(b);
     });
     spotGroups.push(group);

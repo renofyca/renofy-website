@@ -113,43 +113,43 @@
       '\u2022 <b>Drywall &amp; plaster</b> \u2014 from $3/sq ft (2\u20134 days)<br>' +
       '\u2022 <b>Quartz &amp; quartzite</b> \u2014 from $85/sq ft (2\u20133 weeks)<br>' +
       'Every project gets a <b>fixed quote</b> \u2014 no surprises. ' +
-      'Want a fast ballpark? Try our <a href="estimate.html">instant estimator</a>.';
+      'Want a fast ballpark? Try our <a href="/estimate">instant estimator</a>.';
   }
 
   var INTENTS = [
     { re: /\b(tile\s*backsplash|backsplash\s*tile)\b/i,
       msg: 'We don\u2019t do tile backsplashes \u2014 ever. Our countertops and backsplashes are only <b>quartz, quartzite, or natural stone</b>, usually full-height with zero grout lines. It costs more than tile, and it looks it.' },
     { re: /\b(quartz|quartzite|stones?|marble|granite|waterfall|countertops?|backsplash(es)?)\b/i,
-      msg: '<b>Quartz &amp; quartzite</b> \u2014 from $85/sq ft (2\u20133 weeks). Full-height stone backsplashes, waterfall islands, book-matched slabs. Real stone, zero grout lines. <a href="services.html#service-stone">See stone services \u2192</a>' },
+      msg: '<b>Quartz &amp; quartzite</b> \u2014 from $85/sq ft (2\u20133 weeks). Full-height stone backsplashes, waterfall islands, book-matched slabs. Real stone, zero grout lines. <a href="/services#service-stone">See stone services \u2192</a>' },
     { re: /\bkitchens?\b/i,
-      msg: '<b>Kitchen remodeling</b> \u2014 from $25k (4\u20136 weeks). Custom layouts, full-height quartz or quartzite backsplashes, cabinetry that fits like a glove. Kitchens are our specialty. <a href="services.html#service-kitchen">Explore kitchens \u2192</a> We also have a <a href="kitchen-renovation-cost-toronto.html">Toronto kitchen cost guide</a>.' },
+      msg: '<b>Kitchen remodeling</b> \u2014 from $25k (4\u20136 weeks). Custom layouts, full-height quartz or quartzite backsplashes, cabinetry that fits like a glove. Kitchens are our specialty. <a href="/services#service-kitchen">Explore kitchens \u2192</a> We also have a <a href="/kitchen-renovation-cost-toronto">Toronto kitchen cost guide</a>.' },
     { re: /\b(bathrooms?|baths?|showers?|powder rooms?)\b/i,
-      msg: '<b>Bathroom retreats</b> \u2014 from $18k (3\u20134 weeks). Curbless showers, heated floors, spa lighting, premium stone surfaces. <a href="services.html#service-bathroom">Explore bathrooms \u2192</a> Here\u2019s our <a href="bathroom-renovation-cost-toronto.html">Toronto bathroom cost guide</a>.' },
+      msg: '<b>Bathroom retreats</b> \u2014 from $18k (3\u20134 weeks). Curbless showers, heated floors, spa lighting, premium stone surfaces. <a href="/services#service-bathroom">Explore bathrooms \u2192</a> Here\u2019s our <a href="/bathroom-renovation-cost-toronto">Toronto bathroom cost guide</a>.' },
     { re: /\b(floors?|flooring|hardwood|vinyl|laminate)\b/i,
-      msg: '<b>Flooring</b> \u2014 from $8/sq ft (3\u20135 days). Hardwood, luxury vinyl and tile, installed laser-level and silent underfoot \u2014 guaranteed against squeaks. <a href="services.html#service-flooring">Explore flooring \u2192</a>' },
+      msg: '<b>Flooring</b> \u2014 from $8/sq ft (3\u20135 days). Hardwood, luxury vinyl and tile, installed laser-level and silent underfoot \u2014 guaranteed against squeaks. <a href="/services#service-flooring">Explore flooring \u2192</a>' },
     { re: /\b(paints?|painting)\b/i,
-      msg: '<b>Painting</b> \u2014 from $2.50/sq ft (2\u20133 days). Sprayed and rolled to a furniture-grade finish, razor-sharp lines, zero mess left behind. <a href="services.html#service-painting">Explore painting \u2192</a>' },
+      msg: '<b>Painting</b> \u2014 from $2.50/sq ft (2\u20133 days). Sprayed and rolled to a furniture-grade finish, razor-sharp lines, zero mess left behind. <a href="/services#service-painting">Explore painting \u2192</a>' },
     { re: /\b(drywall|plaster|mud|taping)\b/i,
       msg: '<b>Drywall &amp; plaster</b> \u2014 from $3/sq ft (2\u20134 days). Level-5 smooth finishes, perfectly straight corners \u2014 the invisible craft that makes paint look expensive.' },
     { re: /\bbasements?\b/i,
-      msg: '<b>Basement finishing</b> \u2014 turn dead square footage into the best room in the house: lounge, gym, guest suite, or cinema. <a href="services.html#service-basement">Explore basements \u2192</a> Tell me what you\u2019d use it for and I\u2019ll point you the right way.' },
+      msg: '<b>Basement finishing</b> \u2014 turn dead square footage into the best room in the house: lounge, gym, guest suite, or cinema. <a href="/services#service-basement">Explore basements \u2192</a> Tell me what you\u2019d use it for and I\u2019ll point you the right way.' },
     { re: /\b(price|pricing|cost|how much|charge|rates?|budget)\b/i, fn: pricingMsg },
     { re: /\b(warranty|guarantee)\b/i,
       msg: 'Every Renofy project is backed by our <b>1-year craftsmanship warranty</b>, on top of a fixed quote agreed before we start. No surprise extras, ever.' },
     { re: /\b(area|areas|location|where|serve|serving|city|cities|toronto|gta|etobicoke|scarborough|mississauga|vaughan|markham|hamilton|barrie|london|niagara)\b/i,
-      msg: 'We serve <b>Toronto, the GTA &amp; beyond</b> \u2014 10 regions: Toronto, Durham, York, Peel, Halton, Hamilton area, Niagara, Waterloo Region, Simcoe County (Barrie) and Southwestern Ontario (London). <a href="areas.html">See all service areas \u2192</a>' },
+      msg: 'We serve <b>Toronto, the GTA &amp; beyond</b> \u2014 10 regions: Toronto, Durham, York, Peel, Halton, Hamilton area, Niagara, Waterloo Region, Simcoe County (Barrie) and Southwestern Ontario (London). <a href="/areas">See all service areas \u2192</a>' },
     { re: /\bservices?\b/i,
-      msg: '<b>Here\u2019s what we do</b> \u2014 full-home renovations across Toronto & the GTA:<br>\u2022 <b>Kitchens</b> \u2605 our specialty \u2014 from $25k<br>\u2022 <b>Bathrooms</b> \u2014 from $18k<br>\u2022 <b>Flooring</b> \u2014 from $8/sq ft<br>\u2022 <b>Painting</b> \u2014 from $2.50/sq ft<br>\u2022 <b>Drywall &amp; plaster</b> \u2014 from $3/sq ft<br>\u2022 <b>Quartz &amp; quartzite</b> stonework \u2014 from $85/sq ft<br>\u2022 <b>Basements</b> &amp; full remodels<br><a href="services.html">Explore all services \u2192</a>' },
+      msg: '<b>Here\u2019s what we do</b> \u2014 full-home renovations across Toronto & the GTA:<br>\u2022 <b>Kitchens</b> \u2605 our specialty \u2014 from $25k<br>\u2022 <b>Bathrooms</b> \u2014 from $18k<br>\u2022 <b>Flooring</b> \u2014 from $8/sq ft<br>\u2022 <b>Painting</b> \u2014 from $2.50/sq ft<br>\u2022 <b>Drywall &amp; plaster</b> \u2014 from $3/sq ft<br>\u2022 <b>Quartz &amp; quartzite</b> stonework \u2014 from $85/sq ft<br>\u2022 <b>Basements</b> &amp; full remodels<br><a href="/services">Explore all services \u2192</a>' },
     { re: /\b(hour|hours|open|when|schedule|available)\b/i,
       msg: 'We\u2019re open <b>Monday to Friday, 9am\u20135pm</b>. The fastest way to reach us anytime is right here \u2014 or call <a href="' + PHONE_LINK + '">' + PHONE + '</a>.' },
     { re: /\b(contact|phone|number|call|email|e-mail|instagram|human|person|someone|agent)\b/i,
-      msg: 'You can reach us at <a href="' + PHONE_LINK + '">' + PHONE + '</a> or <a href="mailto:info@renofy.ca">info@renofy.ca</a> \u2014 and we\u2019re <a href="https://www.instagram.com/renofy.homes/" target="_blank" rel="noopener">@renofy.homes</a> on Instagram. Or <a href="contact.html">send us a message \u2192</a>' },
+      msg: 'You can reach us at <a href="' + PHONE_LINK + '">' + PHONE + '</a> or <a href="mailto:info@renofy.ca">info@renofy.ca</a> \u2014 and we\u2019re <a href="https://www.instagram.com/renofy.homes/" target="_blank" rel="noopener">@renofy.homes</a> on Instagram. Or <a href="/contact">send us a message \u2192</a>' },
     { re: /\b(how long|timeline|duration|take|finish|done)\b/i,
       msg: 'Typical timelines: painting 2\u20133 days, flooring 3\u20135 days, bathrooms 3\u20134 weeks, kitchens 4\u20136 weeks, full-home remodels 8\u201316 weeks. Your fixed quote includes a firm schedule before we start.' },
     { re: /\b(enquir(y|ies)|inquir(y|ies)|enquire)\b|\bform\b/i,
       msg: 'Tell us about your project \u2014 it takes a minute and lands straight with our team:<br><br>' +
-        '<a class="wa-btn" href="contact.html">\uD83D\uDCDD Open the enquiry form</a><br><br>' +
-        'Or <a href="contact.html">see all the ways to reach us \u2192</a>' },
+        '<a class="wa-btn" href="/contact">\uD83D\uDCDD Open the enquiry form</a><br><br>' +
+        'Or <a href="/contact">see all the ways to reach us \u2192</a>' },
     { re: /\b(book|consult|appointment|quote|estimate|callback|call me|call back|talk)\b/i, fn: 'BOOK' },
     { re: /\b(bot|ai|robot|artificial|who are you|your name)\b/i,
       msg: 'I\u2019m Renofy\u2019s virtual assistant \u2014 I can answer questions about services, pricing, areas and timelines instantly. For anything complex, I\u2019ll get you booked with the human crew.' },

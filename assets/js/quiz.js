@@ -1,5 +1,5 @@
 /* RENOFY — Style Quiz. 4 questions, each answer scores one style;
-   result picks the highest-scoring style and deep-links to estimate.html */
+   result picks the highest-scoring style and deep-links to /estimate */
 (function(){
   'use strict';
 
@@ -124,7 +124,7 @@
         '<p class="lead" style="margin:0 auto;max-width:54ch">' + esc(st.desc) + '</p>' +
         '<p class="mt-2" style="color:var(--muted)">Start with: <b style="color:var(--text)">' + esc(st.start) + '</b>.</p>' +
         '<div class="hero-ctas" style="justify-content:center;margin-top:1.8rem">' +
-          '<a href="estimate.html?style=' + st.param + '" class="btn magnetic">Estimate my ' + esc(st.name) + ' project</a>' +
+          '<a href="/estimate?style=' + st.param + '" class="btn magnetic">Estimate my ' + esc(st.name) + ' project</a>' +
           '<button type="button" class="btn btn-ghost magnetic" id="quizRetake">↺ Retake quiz</button>' +
         '</div>' +
       '</div>';

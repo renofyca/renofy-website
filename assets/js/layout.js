@@ -6,13 +6,13 @@
 
   var NAV = [
     ['home','Home','/'],
-    ['services','Services','services.html'],
-    ['rta','RTA','rta-kitchens.html'],
-    ['projects','Projects','projects.html'],
-    ['about','About','about.html'],
-    ['quiz','Style Quiz','quiz.html'],
-    ['estimate','Estimate','estimate.html'],
-    ['contact','Contact','contact.html']
+    ['services','Services','/services'],
+    ['rta','RTA','/rta-kitchens'],
+    ['projects','Projects','/projects'],
+    ['about','About','/about'],
+    ['quiz','Style Quiz','/quiz'],
+    ['estimate','Estimate','/estimate'],
+    ['contact','Contact','/contact']
   ];
 
   var links = NAV.map(function(n){
@@ -28,7 +28,7 @@
       '</a>' +
       '<ul class="nav-links" id="navLinks">' + links + '</ul>' +
       '<div class="nav-cta">' +
-        '<a href="contact.html" class="btn btn-sm magnetic">Free Quote</a>' +
+        '<a href="/contact" class="btn btn-sm magnetic">Free Quote</a>' +
         '<button id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
       '</div>' +
     '</div>';
@@ -44,25 +44,25 @@
         '</div>' +
         '<div><h4>Explore</h4><ul>' +
           '<li><a href="/">Home</a></li>' +
-          '<li><a href="services.html">Services</a></li>' +
-          '<li><a href="projects.html">Projects</a></li>' +
-          '<li><a href="about.html">About</a></li>' +
-          '<li><a href="quiz.html">Style Quiz</a></li>' +
-          '<li><a href="estimate.html">Instant Estimate</a></li>' +
+          '<li><a href="/services">Services</a></li>' +
+          '<li><a href="/projects">Projects</a></li>' +
+          '<li><a href="/about">About</a></li>' +
+          '<li><a href="/quiz">Style Quiz</a></li>' +
+          '<li><a href="/estimate">Instant Estimate</a></li>' +
         '</ul></div>' +
         '<div><h4>Services</h4><ul>' +
-          '<li><a href="services.html#service-kitchen">Kitchen Remodeling</a></li>' +
-          '<li><a href="services.html#service-bathroom">Bathroom Retreats</a></li>' +
-          '<li><a href="services.html#service-basement">Basement Finishing</a></li>' +
-          '<li><a href="services.html#service-flooring">Flooring</a></li>' +
-          '<li><a href="services.html#service-painting">Painting</a></li>' +
-          '<li><a href="services.html#service-stone">Quartz &amp; Quartzite</a></li>' +
+          '<li><a href="/services#service-kitchen">Kitchen Remodeling</a></li>' +
+          '<li><a href="/services#service-bathroom">Bathroom Retreats</a></li>' +
+          '<li><a href="/services#service-basement">Basement Finishing</a></li>' +
+          '<li><a href="/services#service-flooring">Flooring</a></li>' +
+          '<li><a href="/services#service-painting">Painting</a></li>' +
+          '<li><a href="/services#service-stone">Quartz &amp; Quartzite</a></li>' +
         '</ul></div>' +
         '<div><h4>Resources</h4><ul>' +
-          '<li><a href="faq.html">Renovation FAQs</a></li>' +
-          '<li><a href="areas.html">Service Areas</a></li>' +
-          '<li><a href="kitchen-renovation-cost-toronto.html">Kitchen Cost Guide</a></li>' +
-          '<li><a href="bathroom-renovation-cost-toronto.html">Bathroom Cost Guide</a></li>' +
+          '<li><a href="/faq">Renovation FAQs</a></li>' +
+          '<li><a href="/areas">Service Areas</a></li>' +
+          '<li><a href="/kitchen-renovation-cost-toronto">Kitchen Cost Guide</a></li>' +
+          '<li><a href="/bathroom-renovation-cost-toronto">Bathroom Cost Guide</a></li>' +
         '</ul></div>' +
         '<div><h4>Get in touch</h4><ul class="foot-contact">' +
           '<li><b>Phone&nbsp;</b><a href="tel:+16476733696">+1 (647) 673 3696</a></li>' +
@@ -102,7 +102,7 @@
 /* ---------- live chat widget (every page) ---------- */
 (function () {
   var s = document.createElement('script');
-  s.src = 'assets/js/chat.js';
+  s.src = 'assets/js/chat.js?v=2';
   s.defer = true;
   document.body.appendChild(s);
 })();

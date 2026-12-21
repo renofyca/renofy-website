@@ -18,43 +18,43 @@
 
 ## Services
 
-- [Kitchen renovations](https://renofy.ca/services.html): Luxury kitchen remodeling — custom millwork, waterfall islands, full-height stone backsplashes, quartz & quartzite surfaces. The company's specialty.
-- [Bathroom renovations](https://renofy.ca/services.html): Luxury bathroom retreats — marble surrounds, walk-in showers, stone vanities. The company's specialty.
-- [Basement finishing](https://renofy.ca/services.html): Full basement renovations and finishing.
-- [Flooring](https://renofy.ca/services.html): Flooring installation, including porcelain/ceramic floor tile.
-- [Interior painting](https://renofy.ca/services.html): Interior painting services.
-- [Drywall & plaster](https://renofy.ca/services.html): Drywall installation, plastering, and finishing.
-- [Quartz & quartzite stonework](https://renofy.ca/services.html): Quartz, quartzite, and natural stone countertops, full-height backsplashes, and waterfall islands.
+- [Kitchen renovations](https://renofy.ca/services): Luxury kitchen remodeling — custom millwork, waterfall islands, full-height stone backsplashes, quartz & quartzite surfaces. The company's specialty.
+- [Bathroom renovations](https://renofy.ca/services): Luxury bathroom retreats — marble surrounds, walk-in showers, stone vanities. The company's specialty.
+- [Basement finishing](https://renofy.ca/services): Full basement renovations and finishing.
+- [Flooring](https://renofy.ca/services): Flooring installation, including porcelain/ceramic floor tile.
+- [Interior painting](https://renofy.ca/services): Interior painting services.
+- [Drywall & plaster](https://renofy.ca/services): Drywall installation, plastering, and finishing.
+- [Quartz & quartzite stonework](https://renofy.ca/services): Quartz, quartzite, and natural stone countertops, full-height backsplashes, and waterfall islands.
 
 ## Cost guides
 
-- [Kitchen renovation cost in Toronto](https://renofy.ca/kitchen-renovation-cost-toronto.html): What a kitchen remodel costs in Toronto, with price ranges and cost factors.
-- [Bathroom renovation cost in Toronto](https://renofy.ca/bathroom-renovation-cost-toronto.html): What a bathroom remodel costs in Toronto, with price ranges and cost factors.
+- [Kitchen renovation cost in Toronto](https://renofy.ca/kitchen-renovation-cost-toronto): What a kitchen remodel costs in Toronto, with price ranges and cost factors.
+- [Bathroom renovation cost in Toronto](https://renofy.ca/bathroom-renovation-cost-toronto): What a bathroom remodel costs in Toronto, with price ranges and cost factors.
 
 ## Company & trust
 
-- [About Renofy](https://renofy.ca/about.html): Company background, approach, and the fixed-quote / 1-year-warranty promise.
-- [Projects](https://renofy.ca/projects.html): Portfolio of completed renovation projects with before/after transformations.
-- [FAQ](https://renofy.ca/faq.html): Answers about process, timelines, quotes, warranty, dust control, and working with Renofy.
-- [Service areas](https://renofy.ca/areas.html): The 10 regions and 21 cities Renofy serves across the GTA and beyond.
+- [About Renofy](https://renofy.ca/about): Company background, approach, and the fixed-quote / 1-year-warranty promise.
+- [Projects](https://renofy.ca/projects): Portfolio of completed renovation projects with before/after transformations.
+- [FAQ](https://renofy.ca/faq): Answers about process, timelines, quotes, warranty, dust control, and working with Renofy.
+- [Service areas](https://renofy.ca/areas): The 10 regions and 21 cities Renofy serves across the GTA and beyond.
 
 ## Regional pages
 
-- [Renovation contractor — Durham Region](https://renofy.ca/durham-region.html): Ajax, Pickering, Whitby, Oshawa, Clarington.
-- [Renovation contractor — York Region](https://renofy.ca/york-region.html): Markham, Vaughan, Richmond Hill, Newmarket, Aurora.
-- [Renovation contractor — Peel Region](https://renofy.ca/peel-region.html): Mississauga, Brampton, Caledon.
-- [Renovation contractor — Halton Region](https://renofy.ca/halton-region.html): Oakville, Burlington, Milton, Halton Hills.
-- [Renovation contractor — Hamilton](https://renofy.ca/hamilton.html): Hamilton, Ancaster, Dundas, Stoney Creek, Waterdown.
-- [Renovation contractor — Niagara Region](https://renofy.ca/niagara-region.html): St. Catharines, Niagara Falls, Welland, Grimsby.
-- [Renovation contractor — Waterloo Region](https://renofy.ca/waterloo-region.html): Kitchener, Waterloo, Cambridge.
-- [Renovation contractor — Barrie](https://renofy.ca/barrie.html): Barrie and surrounding Simcoe County.
-- [Renovation contractor — London, Ontario](https://renofy.ca/london.html): London and surrounding areas.
+- [Renovation contractor — Durham Region](https://renofy.ca/durham-region): Ajax, Pickering, Whitby, Oshawa, Clarington.
+- [Renovation contractor — York Region](https://renofy.ca/york-region): Markham, Vaughan, Richmond Hill, Newmarket, Aurora.
+- [Renovation contractor — Peel Region](https://renofy.ca/peel-region): Mississauga, Brampton, Caledon.
+- [Renovation contractor — Halton Region](https://renofy.ca/halton-region): Oakville, Burlington, Milton, Halton Hills.
+- [Renovation contractor — Hamilton](https://renofy.ca/hamilton): Hamilton, Ancaster, Dundas, Stoney Creek, Waterdown.
+- [Renovation contractor — Niagara Region](https://renofy.ca/niagara-region): St. Catharines, Niagara Falls, Welland, Grimsby.
+- [Renovation contractor — Waterloo Region](https://renofy.ca/waterloo-region): Kitchener, Waterloo, Cambridge.
+- [Renovation contractor — Barrie](https://renofy.ca/barrie): Barrie and surrounding Simcoe County.
+- [Renovation contractor — London, Ontario](https://renofy.ca/london): London and surrounding areas.
 
 ## Get started
 
-- [Free estimate](https://renofy.ca/estimate.html): Request a free renovation estimate.
-- [Contact](https://renofy.ca/contact.html): Contact details, hours, and service-area information.
-- [Project quiz](https://renofy.ca/quiz.html): Interactive quiz to scope a renovation project.
+- [Free estimate](https://renofy.ca/estimate): Request a free renovation estimate.
+- [Contact](https://renofy.ca/contact): Contact details, hours, and service-area information.
+- [Project quiz](https://renofy.ca/quiz): Interactive quiz to scope a renovation project.
 
 ## Optional
 
