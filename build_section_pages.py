@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate clean-path section pages (no # in URLs):
-  /services/<slug>/index.html   from services.html   (canonical: itself, in sitemap)
-  /rta-kitchens/<slug>/index.html from rta-kitchens.html (canonical: /rta-kitchens)
-  /house-tour/index.html        from index.html      (canonical: /)
+  /services/<slug>.html (served as /services/<slug>, no trailing slash)   from services.html   (canonical: itself, in sitemap)
+  /rta-kitchens/<slug>.html from rta-kitchens.html (canonical: /rta-kitchens)
+  /house-tour.html        from index.html      (canonical: /)
 Each copy serves the full parent page and auto-scrolls to its section;
 the URL stays clean. Old #anchor links keep working on the parent pages.
 Re-run after editing services.html / rta-kitchens.html / index.html."""
@@ -112,18 +112,18 @@ for suffix, slug in SERVICE_SLUGS.items():
     }
   ]''' % (htmlmod.escape(title), url))
     out = out.replace("</body>", SCROLL_JS % ("service-%s" % suffix), 1)
-    write(os.path.join(ROOT, "services", slug, "index.html"), out)
+    write(os.path.join(ROOT, "services", slug + ".html"), out)
 
 # ---------- RTA sections (canonical stays on parent: same content) ----------
 src = open(os.path.join(ROOT, "rta-kitchens.html"), encoding="utf-8").read()
 for section in RTA_SECTIONS:
     out = clean_service_links(absolutize(src))
     out = out.replace("</body>", SCROLL_JS % section, 1)
-    write(os.path.join(ROOT, "rta-kitchens", section, "index.html"), out)
+    write(os.path.join(ROOT, "rta-kitchens", section + ".html"), out)
 
 # ---------- homepage walkthrough (canonical stays /) ----------
 src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 out = clean_service_links(absolutize(src))
 out = out.replace('href="#house-tour"', 'href="/house-tour"')
 out = out.replace("</body>", SCROLL_JS % "house-tour", 1)
-write(os.path.join(ROOT, "house-tour", "index.html"), out)
+write(os.path.join(ROOT, "house-tour.html"), out)
